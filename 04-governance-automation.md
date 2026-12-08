@@ -2,7 +2,7 @@
 layout: default
 title: "04 — Governance & Automation"
 nav_order: 6
-description: "Cost governance on Azure — budgets, spending guardrails, tagging strategies, Azure Policy, management groups, and cost automation patterns."
+description: "Cost governance on Azure — CAF governance, landing zone resource organisation, tagging and tag inheritance, Azure Policy, budgets and alerts, access controls, and cost automation patterns."
 permalink: /04-governance-automation/
 mermaid: true
 ---
@@ -23,7 +23,7 @@ mermaid: true
 
 ## Overview
 
-Cost governance ensures that cost discipline is **enforceable, repeatable, and sustainable** — not dependent on individual awareness. This section maps to checklist items **CO:01** (culture of financial responsibility) and **CO:04** (spending guardrails).
+Cost governance ensures that cost discipline is **enforceable, repeatable, and sustainable** — not dependent on individual awareness. At workload level this maps to checklist items **CO:01** (culture of financial responsibility) and **CO:04** (spending guardrails); at organisation level it is part of the **Cloud Adoption Framework (CAF) Govern** methodology.
 
 Without governance:
 - Budgets exist on paper but are exceeded without consequence
@@ -37,7 +37,7 @@ flowchart TD
     GOV["🛡️ Cost Governance"]
     GOV --> ORG["📁 Resource\nOrganisation"]
     GOV --> TAG["🏷️ Tagging\nStrategy"]
-    GOV --> BUD["🎯 Budgets &\nGuardrails"]
+    GOV --> BUD["🎯 Budgets &\nAlerts"]
     GOV --> POL["📜 Azure\nPolicy"]
     GOV --> AUT["⚡ Automation"]
     GOV --> RBAC["🔒 Access\nControls"]
@@ -46,37 +46,73 @@ flowchart TD
 
 ---
 
+## Cost Governance in the Cloud Adoption Framework
+
+CAF treats governance as a **continuous process**: build a cloud governance team once, then repeatedly **assess risks → document policies → enforce → monitor**. Cost management is one of the governance categories, alongside security, regulatory compliance, operations, data, resource management, and AI.
+
+```mermaid
+%%{init: {"theme":"dark"}}%%
+flowchart LR
+    T["👥 Build governance\nteam (once)"] --> R["⚠️ Assess\ncloud risks"]
+    R --> D["📝 Document\npolicies"]
+    D --> E["📜 Enforce\npolicies"]
+    E --> M["📊 Monitor\ncompliance"]
+    M --> R
+```
+
+| CAF guidance | What it means for cost |
+|--------------|------------------------|
+| **Example cost policies** | **CM01** — workload teams must set budget alerts at resource group level; **CM02** — Azure Advisor cost recommendations must be reviewed |
+| **Monitor first** | Don't block actions you don't yet understand — start by monitoring compliance, then move to stricter enforcement |
+| **Prefer block lists** | Block a short list of services you shouldn't use rather than maintaining a long allow list |
+| **Delegate enforcement** | Platform teams apply policies that workloads inherit; workload teams enforce governance within their own scope |
+| **Automate cost governance** | Enforce tagging for cost allocation, use Advisor and the cost optimisation workbook, and set up anomaly detection |
+
+> **Official documentation:** [CAF Govern](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/govern/) · [Example cloud governance policies](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/govern/document-cloud-governance-policies#example-cloud-governance-policies) · [Enforce cloud governance policies](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/govern/enforce-cloud-governance-policies)
+>
+> For how CAF, WAF, and FinOps divide cost responsibilities, see [Where the pillar fits](/waf-cost-opt/01-cost-optimization-deep-dive/#where-the-pillar-fits-caf-waf-and-finops).
+
+---
+
 ## Resource Organisation
 
-A well-structured Azure hierarchy is the foundation of cost governance. The hierarchy determines how costs are attributed, reported, and controlled.
+A well-structured Azure hierarchy is the foundation of cost governance. The hierarchy determines how policies and access are inherited, and how costs are attributed, reported, and controlled. The Azure landing zone architecture recommends organising management groups by **workload archetype** (for example Corp/Internal and Online), not by environment.
 
 ```mermaid
 %%{init: {"theme":"dark","themeVariables":{"primaryTextColor":"#ffffff","nodeBorder":"#27ae60","mainBkg":"#0d2136"}}}%%
 flowchart TD
-    ROOT["🏢 Root Management\nGroup"]
-    ROOT --> MG1["📁 Platform\nManagement Group"]
-    ROOT --> MG2["📁 Workloads\nManagement Group"]
+    ROOT["🏢 Tenant Root\nGroup"]
+    ROOT --> INT["📁 Intermediate root\nmanagement group"]
+    INT --> PLAT["📁 Platform\n(Identity, Management,\nConnectivity, Security)"]
+    INT --> WLZ["📁 Workload landing zones\n(formerly Landing zones)"]
+    INT --> SBX["📁 Sandboxes"]
+    INT --> DEC["📁 Decommissioned"]
 
-    MG2 --> PROD["📁 Production"]
-    MG2 --> NPROD["📁 Non-Production"]
+    WLZ --> CORP["📁 Corp / Internal"]
+    WLZ --> ONL["📁 Online"]
 
-    PROD --> SUB1["📂 Subscription\n(Workload A Prod)"]
-    NPROD --> SUB2["📂 Subscription\n(Workload A Dev/Test)"]
+    CORP --> SUBD["📂 Subscription\n(Workload A Dev)"]
+    CORP --> SUBT["📂 Subscription\n(Workload A Test)"]
+    CORP --> SUBP["📂 Subscription\n(Workload A Prod)"]
 
-    SUB1 --> RG1["📦 Resource Group\n(App tier)"]
-    SUB1 --> RG2["📦 Resource Group\n(Data tier)"]
-
-    style ROOT fill:#27ae60,color:#fff,stroke:#1e8449
+    style INT fill:#27ae60,color:#fff,stroke:#1e8449
+    style WLZ fill:#2ecc71,color:#fff,stroke:#27ae60
 ```
+
+> **Official documentation:** [Management groups in Azure landing zones](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups) · [Manage application development environments](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/management-application-environments)
 
 ### Organisation Principles for Cost
 
 | Principle | Implementation |
 |-----------|---------------|
-| **Separate prod from non-prod** | Use different subscriptions (enables Dev/Test pricing and different governance rules) |
-| **Align subscriptions to workloads** | Makes cost attribution natural — each subscription maps to a cost centre |
-| **Use management groups for policy inheritance** | Apply cost policies (e.g., allowed regions, allowed SKUs) at the management group level |
+| **Separate environments by subscription, not by management group** | Give each workload environment (dev, test, prod) its own subscription under the same archetype management group — this enables Dev/Test pricing and per-environment budgets, while keeping the **same policies** through the whole promotion path |
+| **Align subscriptions to workloads** | Makes cost attribution natural — each subscription maps to a workload and cost owner |
+| **Use management groups for policy inheritance** | Apply cost policies (e.g. allowed regions, allowed SKUs) at the archetype management group level; keep assignments at the root to a minimum |
+| **Use the Sandboxes management group for experimentation** | Sandbox subscriptions get looser policies but should be isolated from landing zone networks and tightly budgeted |
 | **Use resource groups for lifecycle management** | Group resources that share the same lifecycle — easier to identify and clean up |
+| **Retire through Decommissioned** | Move unused subscriptions to the Decommissioned management group until all resources are deleted |
+
+> **Why not Production and Non-Production management groups?** CAF advises against environment-based management groups: different policies per environment let deployments pass in dev and fail in prod, and the number of management groups grows with every workload. Express cost differences between environments through **SKU parameters, budgets, and schedules** instead.
 
 ---
 
@@ -113,18 +149,20 @@ flowchart LR
 | **Audit** | `audit` | Flag non-compliant resources but don't block deployment |
 | **Deny** | `deny` | Block deployment of resources missing required tags |
 | **Modify** | `modify` | Automatically add or correct tags on deployment |
-| **Inherit** | `modify` | Inherit tag values from the resource group or subscription |
+| **Inherit** | `modify` | Copy tag values from the resource group or subscription onto resources |
 
 ### Tag Inheritance
 
-Azure Policy can automatically inherit tags from parent scopes:
+There are **two different mechanisms**, and they solve different problems:
 
-| Source | Target | Policy Type |
-|--------|--------|-------------|
-| Resource Group → Resources | Tags on RG flow down to child resources | Built-in: "Inherit a tag from the resource group" |
-| Subscription → Resource Groups | Tags on subscription flow to RGs | Built-in: "Inherit a tag from the subscription" |
+| Mechanism | What it does | Best for |
+|-----------|-------------|----------|
+| **Azure Policy** — "Inherit a tag from the resource group" / "Inherit a tag from the subscription" (plus "…if missing" variants) | Adds the tag **to resources** when they are created or updated (Modify effect; existing resources need a remediation task) | When the tag must physically exist on the resource (automation, security, operations) |
+| **Cost Management tag inheritance** | Applies billing account, subscription, and resource group tags **to usage records** (not to resources) — no remediation needed, and it also covers resources that don't emit tags | **Cost reporting and allocation** — the preferred option for showback/chargeback |
 
-> **CSA Tip:** Start with `CostCenter`, `Owner`, and `Environment` as mandatory tags — these cover 80% of cost attribution needs.
+> **Official documentation:** [Group and allocate costs using tag inheritance](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/enable-tag-inheritance) · [Assign policy definitions for tag compliance](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/tag-policies)
+
+> **CSA Tip:** Start with `CostCenter`, `Owner`, and `Environment` as mandatory tags, and switch on Cost Management tag inheritance so that cost reports pick them up from resource groups and subscriptions.
 
 ---
 
@@ -138,18 +176,20 @@ Azure Policy provides **declarative guardrails** that prevent cost-increasing ac
 |--------|:------:|-------------|
 | **Allowed locations** | Deny | Prevent deployment to expensive or unapproved regions |
 | **Allowed virtual machine size SKUs** | Deny | Prevent deployment of oversized or premium VMs |
-| **Require tag on resources** | Deny/Audit | Ensure cost attribution tags are always present |
-| **Inherit tag from resource group** | Modify | Automate tag propagation for cost reporting |
-| **Not allowed resource types** | Deny | Block expensive or unapproved resource types |
-| **Allowed storage account SKUs** | Deny | Prevent premium storage where standard suffices |
+| **Require a tag on resources** | Deny | Ensure cost attribution tags are always present |
+| **Inherit a tag from the resource group** | Modify | Automate tag propagation onto resources |
+| **Not allowed resource types** | Deny | Block expensive or unapproved resource types (a block list — CAF's preferred approach) |
+| **Storage accounts should be limited by allowed SKUs** | Deny | Prevent premium storage where standard suffices |
+
+> **Official documentation:** [Azure Policy built-in definitions](https://learn.microsoft.com/en-us/azure/governance/policy/samples/built-in-policies)
 
 ### Custom Policy Examples
 
 | Scenario | Policy Logic |
 |----------|-------------|
-| **Limit VM sizes in dev/test** | Deny any VM SKU larger than D4s_v5 in non-production subscriptions |
+| **Limit VM sizes in sandboxes** | Deny any VM SKU larger than D4s_v5 in the Sandboxes management group |
 | **Require reservation tag** | Audit resources that could benefit from reservations but lack a tracking tag |
-| **Block premium services** | Deny Premium-tier deployments in cost-sensitive subscriptions |
+| **Block premium services** | Deny Premium-tier deployments where a workload's cost model doesn't justify them |
 | **Enforce shutdown schedule** | Require the `AutoShutdown` tag on all VMs |
 
 ### Policy Assignment Strategy
@@ -157,42 +197,51 @@ Azure Policy provides **declarative guardrails** that prevent cost-increasing ac
 ```mermaid
 %%{init: {"theme":"dark","themeVariables":{"primaryTextColor":"#ffffff","nodeBorder":"#27ae60","mainBkg":"#0d2136"}}}%%
 flowchart TD
-    ROOT["🏢 Root MG\n(baseline policies)"]
-    ROOT --> PLAT["📁 Platform MG\n(infra-specific policies)"]
-    ROOT --> WL["📁 Workloads MG\n(cost guardrails)"]
+    INT["🏢 Intermediate root MG\n(baseline policies:\nallowed regions, tags)"]
+    INT --> PLAT["📁 Platform MG\n(infra-specific policies)"]
+    INT --> WLZ["📁 Workload landing zones MG\n(cost guardrails: SKUs,\nresource types)"]
+    INT --> SBX["📁 Sandboxes MG\n(looser policies,\ntight budgets)"]
 
-    WL --> PROD["📁 Production\n(strict SKU limits)"]
-    WL --> NPROD["📁 Non-Production\n(aggressive cost limits)"]
+    WLZ --> CORP["📁 Corp / Internal\n(same policies for\ndev, test, prod)"]
+    WLZ --> ONL["📁 Online\n(same policies for\ndev, test, prod)"]
 
-    style ROOT fill:#27ae60,color:#fff,stroke:#1e8449
-    style NPROD fill:#2ecc71,color:#fff,stroke:#27ae60
+    style INT fill:#27ae60,color:#fff,stroke:#1e8449
+    style WLZ fill:#2ecc71,color:#fff,stroke:#27ae60
 ```
 
 ---
 
 ## Budgets and Spending Guardrails
 
-Budgets are set at **subscription or resource group scope** and trigger notifications (and optionally automated actions) when spending approaches defined thresholds.
+Budgets can be set at **any Cost Management scope** and trigger notifications (and, at subscription and resource group scope, automated actions) when actual or forecasted spending approaches defined thresholds. Budgets are evaluated on **actual cost** and **never cap spending** on their own.
 
 ### Budget Configuration
 
 | Parameter | Guidance |
 |-----------|---------|
-| **Scope** | Start at subscription level, then add resource group budgets for high-spend workloads |
+| **Scope** | Start at subscription level, then add resource group budgets for high-spend workloads (CAF example policy CM01) |
 | **Amount** | Based on cost model (CO:02) — include buffer for unplanned spending (10–20%) |
 | **Reset period** | Monthly (aligns with billing cycles) |
-| **Thresholds** | Set alerts at 50%, 75%, 90%, and 100% of budget |
+| **Thresholds** | Set alerts at 50%, 75%, 90%, and 100% of budget, plus a forecasted-cost alert at 100% |
 | **Alert recipients** | Subscription owners, workload owners, FinOps team |
+
+### Complementary Alerts
+
+| Alert | Use Case |
+|-------|----------|
+| **Anomaly alerts** | Catch unexpected cost changes early (subscription scope) |
+| **Reservation utilisation alerts** | Detect underused commitments before they waste money |
+| **Advisor alerts** | Notify owners when new cost recommendations appear |
 
 ### Automated Budget Actions
 
-When budget thresholds are reached, **Action Groups** can trigger automated responses:
+When budget thresholds are reached, **Action Groups** (subscription and resource group budgets only) can trigger automated responses:
 
 | Action | Use Case |
 |--------|----------|
 | **Send email** | Notify team leads and finance |
-| **Run Azure Function** | Execute custom logic (e.g., tag non-essential resources for review) |
-| **Trigger Logic App** | Post to Slack/Teams, create a service ticket |
+| **Run Azure Function** | Execute custom logic (e.g. tag non-essential resources for review) |
+| **Trigger Logic App** | Post to Teams, create a service ticket |
 | **Scale down resources** | Reduce VM sizes or scale sets in non-production |
 | **Shut down VMs** | Stop non-essential VMs in dev/test environments |
 
@@ -202,23 +251,32 @@ When budget thresholds are reached, **Action Groups** can trigger automated resp
 
 ## Access Controls (RBAC) for Cost
 
-RBAC can be used to control who can **deploy resources, view costs, and modify budgets**.
+Access control determines who can **deploy resources, view costs, and modify budgets**. Cost visibility combines **Azure RBAC roles** (on management groups, subscriptions, and resource groups) with **billing roles** (on EA or MCA billing scopes).
 
-### Cost-Related RBAC Roles
+### Cost-Related Azure RBAC Roles
 
 | Role | Permissions |
 |------|------------|
-| **Cost Management Reader** | View cost data, budgets, and recommendations — no write access |
-| **Cost Management Contributor** | Create and manage budgets, exports, and views |
-| **Billing Reader** | View billing information and invoices |
-| **Subscription Owner** | Full control including cost management |
+| **Cost Management Reader** | View cost data and configuration (e.g. budgets, exports) |
+| **Cost Management Contributor** | View costs and manage cost configuration (budgets, exports, views, alerts) |
+| **Billing Reader** | Read billing data for a subscription or management group |
+| **Owner / Contributor** | Full or write access to resources, including cost configuration at that scope |
+
+### Billing Roles
+
+| Agreement | Roles relevant to cost |
+|-----------|------------------------|
+| **Enterprise Agreement** | Enterprise Administrator (and read-only), Department Administrator (and read-only), Account Owner — department admins and account owners see charges only if "view charges" is enabled |
+| **Microsoft Customer Agreement** | Owner, Contributor, or Reader at billing account, billing profile, or invoice section scope; Invoice manager; Azure subscription creator |
+
+> Cost Management doesn't support **management group** scope for MCA billing accounts — use billing profile or invoice section scopes instead. See [Understand and work with scopes](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/understand-work-scopes).
 
 ### Principle of Least Privilege for Cost
 
 - **Developers** should see the cost of their resource groups (Cost Management Reader on RG)
 - **Team leads** should see subscription-level costs and manage budgets (Cost Management Contributor on subscription)
-- **FinOps team** should see cross-subscription costs (Cost Management Reader on management group)
-- **Finance** should see billing data (Billing Reader on billing account)
+- **FinOps team** should see cross-subscription costs (Cost Management Reader on management group for EA, or billing profile Reader for MCA)
+- **Finance** should see billing data and invoices (EA read-only administrator, or MCA billing account/billing profile Reader)
 
 ---
 
@@ -230,10 +288,10 @@ Automation reduces the **operational overhead** of cost management and ensures c
 
 | Feature | Detail |
 |---------|--------|
-| **Built-in** | Azure VM auto-shutdown (Settings → Auto-shutdown) |
+| **Built-in** | Azure VM auto-shutdown (Operations → Auto-shutdown) |
 | **Schedule** | Set shutdown time and timezone — VMs stop automatically |
-| **Notifications** | Optional email 30 minutes before shutdown |
-| **Limitation** | Does not auto-start — use Azure Automation or Start/Stop VMs solution for that |
+| **Notifications** | Optional email or webhook 30 minutes before shutdown (configurable through ARM/Bicep/Terraform) |
+| **Limitation** | Does not auto-start — use Start/Stop VMs v2, Scheduled Actions, or Azure Automation for that |
 
 ### Start/Stop VMs v2
 
@@ -242,19 +300,23 @@ The **Start/Stop VMs v2** solution uses Azure Functions and Logic Apps to manage
 | Feature | Detail |
 |---------|--------|
 | **Start and stop** | Schedule both start and stop times |
-| **Scope** | Tag-based, resource group, or subscription |
+| **Scope** | Subscriptions, resource groups, or a list of VMs |
 | **Sequencing** | Start/stop VMs in order (useful for multi-tier apps) |
-| **Cost savings** | Significant for VMs that don't need to run 24/7 |
+| **Status** | Supported, but no new feature development — only updates needed to stay on supported runtimes |
+
+> **Newer option:** **Scheduled Actions** (the ComputeSchedule API) runs start, deallocate, or hibernate operations on batches of VMs, either straight away or scheduled up to 14 days ahead, and handles throttling and retries for you, with no separate solution to deploy. See the [ComputeSchedule REST API reference](https://learn.microsoft.com/en-us/rest/api/computeschedule/) and the [Start/Stop VMs v2 overview](https://learn.microsoft.com/en-us/azure/azure-functions/start-stop-v2/overview).
 
 ### Azure Automation Runbooks
 
-For custom cost automation, **Azure Automation runbooks** (PowerShell or Python) can:
+For custom cost automation, **Azure Automation runbooks** (PowerShell 7.4/7.6 or 5.1, Python 3.10) can:
 
 - Right-size VMs based on Azure Advisor recommendations
 - Delete unattached managed disks
 - Remove unused public IP addresses
 - Scale down resources on weekends
 - Generate and email cost reports
+
+> PowerShell 7.1/7.2 and Python 2.7/3.8 runbook runtimes were retired on 30 September 2026 — migrate older runbooks. See [Azure Automation runbook types](https://learn.microsoft.com/en-us/azure/automation/automation-runbook-types).
 
 ### Infrastructure as Code (IaC)
 
@@ -265,31 +327,31 @@ IaC practices inherently support cost governance:
 | **Template-based deployment** | Ensures consistent, approved resource configurations |
 | **Parameter constraints** | Limit SKU choices and instance counts in templates |
 | **Drift detection** | Identify manual changes that may increase costs |
-| **Environment parity** | Deploy non-production environments from the same templates with lower SKU parameters |
+| **Environment parity** | Deploy non-production environments from the same templates with lower SKU parameters — same policies, smaller footprint |
 | **Destroy and recreate** | Ephemeral environments cost nothing when they don't exist |
 
 ---
 
-## Governance Maturity Checklist
+## Governance Maturity Self-Check
 
-Use this checklist to assess and improve cost governance maturity:
+A practical heuristic for assessing cost governance practices — **not an official Microsoft model**. For the official workload-level progression, use the five-level [Cost Optimization maturity model](/waf-cost-opt/01-cost-optimization-deep-dive/#the-maturity-model).
 
-| Practice | Level 1 (Basic) | Level 2 (Standard) | Level 3 (Advanced) |
-|----------|:---------------:|:------------------:|:------------------:|
-| **Tagging** | Optional, inconsistent | Mandatory tags enforced via Policy (audit) | Tag inheritance, automated remediation, deny on missing |
-| **Budgets** | Annual budget exists on paper | Monthly budgets with email alerts at 75%, 100% | Automated actions at thresholds, per-workload budgets |
-| **RBAC** | Everyone is Owner or Contributor | Cost Management Reader for developers | Least-privilege with custom roles per team |
-| **Policy** | No policies | Allowed regions and VM sizes | Comprehensive initiatives covering tags, SKUs, regions |
+| Practice | Basic | Standard | Advanced |
+|----------|:-----:|:--------:|:--------:|
+| **Tagging** | Optional, inconsistent | Mandatory tags enforced via Policy (audit) | Cost Management tag inheritance, automated remediation, deny on missing |
+| **Budgets** | Annual budget exists on paper | Monthly budgets with alerts at 75%, 100% | Forecast alerts, anomaly alerts, per-workload budgets with automated actions |
+| **RBAC** | Everyone is Owner or Contributor | Cost Management Reader for developers | Least-privilege with billing roles and custom roles per team |
+| **Policy** | No policies | Allowed regions and VM sizes in audit mode | Enforced (deny) initiatives covering tags, SKUs, regions, assigned by archetype |
 | **Automation** | Manual shutdown of unused resources | Auto-shutdown on dev/test VMs | IaC, scheduled scaling, automated right-sizing |
-| **Reporting** | Ad-hoc portal checks | Monthly cost reviews | Automated dashboards, chargeback/showback |
+| **Reporting** | Ad-hoc portal checks | Monthly cost reviews | Automated FinOps dashboards, chargeback/showback |
 
 ---
 
 ## CSA Tips for Governance Conversations
 
 - **Start with tagging** — it's the lowest-friction, highest-impact governance practice
-- **Don't enforce `deny` policies on day one** — start with `audit`, build compliance, then switch to `deny`
-- **Separate prod and non-prod early** — it unlocks Dev/Test pricing and enables aggressive cost policies for non-production
+- **Don't enforce `deny` policies on day one** — CAF recommends a monitor-first approach: start with `audit`, build compliance, then switch to `deny`
+- **Separate environments by subscription early** — it unlocks Dev/Test pricing and per-environment budgets, without forking policies
 - **Automate what you can** — manual cost management doesn't scale
 - **Make cost visible** — teams that can see their spending make better decisions
 
