@@ -58,7 +58,18 @@ Each pillar has its own:
 - **Design principles** — high-level goals that guide architectural decisions
 - **Checklist** — actionable recommendations (e.g. CO:01–CO:14 for Cost Optimization)
 - **Tradeoffs** — documented tensions between pillars
+- **Maturity model** — five levels per pillar, from establishing a foundation to future-proofing with agility
 - **Design patterns** — reusable architectural approaches
+
+| Maturity level | Common theme across pillars |
+|----------------|----------------------------|
+| **Level 1** | Establish a solid foundation on Azure |
+| **Level 2** | Build workload assets |
+| **Level 3** | Be production-ready |
+| **Level 4** | Learn from production |
+| **Level 5** | Future-proof with agility |
+
+> **Official documentation:** [Adopt a maturity model](https://learn.microsoft.com/en-us/azure/well-architected/what-is-well-architected-framework#adopt-a-maturity-model)
 
 ---
 
@@ -96,23 +107,29 @@ flowchart LR
 
 ## Workload-Centric Approach
 
-WAF is applied at the **workload** level — not at the subscription, tenant, or organisation level. A workload is a collection of application resources, data, and infrastructure that together deliver a defined business outcome.
+WAF is applied at the **workload** level — not at the subscription, tenant, or organisation level. A workload is a collection of application resources, custom code, AI models, data, and supporting infrastructure that together deliver a defined business outcome.
+
+Organisation-wide concerns — adoption strategy, governance, landing zones, and portfolio-level cost management — are covered by the **[Cloud Adoption Framework (CAF)](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/overview)**. Within an Azure landing zone, each workload is deployed into its own **workload landing zone**: a set of dedicated subscriptions for its preproduction and production environments, governed by the platform.
 
 ```mermaid
 %%{init: {"theme":"dark","themeVariables":{"primaryTextColor":"#ffffff","nodeBorder":"#27ae60","mainBkg":"#0d2136"}}}%%
 flowchart TD
-    ORG["🏢 Organisation"]
-    ORG --> MG["📁 Management Groups"]
-    MG --> SUB["📂 Subscriptions"]
-    SUB --> RG["📦 Resource Groups"]
-    RG --> WL["🎯 Workload\n(WAF applies here)"]
+    ORG["🏢 Organisation\n(CAF: strategy, governance,\nportfolio cost management)"]
+    ORG --> MG["📁 Management group hierarchy\n(policies & RBAC inherited)"]
+    MG --> PLZ["🧱 Platform landing zone\n(shared services)"]
+    MG --> WLZ["📦 Workload landing zone\n(subscriptions: dev, test, prod)"]
+    WLZ --> WL["🎯 Workload\n(WAF applies here)"]
+    PLZ -.->|"shared services\n& guardrails"| WL
     style WL fill:#2ecc71,color:#fff,stroke:#27ae60
 ```
+
+> **Terminology:** In October 2026, CAF renamed *application landing zones* to **workload landing zones**. Some WAF pages still use the older term.
 
 **Why workload-level?**
 - Different workloads have different business requirements and risk profiles
 - A mission-critical production API has different cost tradeoffs than a dev/test environment
 - Cost decisions must be contextualised to the workload's SLAs, compliance needs, and business value
+- Workload teams share responsibility with central teams — they design within the guardrails, budgets, and shared services the platform provides ([shared responsibility model](https://learn.microsoft.com/en-us/azure/well-architected/workloads#shared-responsibility-model))
 
 ---
 
@@ -174,6 +191,9 @@ Beyond the five pillars, WAF also provides guidance for specific **workload type
 | **SAP on Azure** | SAP-specific sizing, licensing, and migration cost considerations |
 | **HPC** | Burst compute, Spot VM strategies, high-density scheduling |
 | **Azure VMware Solution** | Hybrid migration staging, reserved node pricing |
+| **Microsoft Fabric** | Capacity sizing, sharing capacity across workloads, pausing and scaling, retention governance |
+
+WAF also provides **[sustainable workloads](https://learn.microsoft.com/en-us/azure/well-architected/sustainability/)** guidance, with recommendations for each pillar. Sustainability strongly overlaps with Cost Optimization: removing waste lowers both spend and emissions.
 
 ---
 
@@ -187,6 +207,8 @@ This creates a natural entry point:
 2. **Surface tradeoffs** — show how cost decisions impact reliability, security, and performance
 3. **Broaden the conversation** — use the cost review to introduce the full WAF framework
 4. **Establish continuous improvement** — position cost optimisation as an ongoing discipline, not a one-time exercise
+
+When the conversation moves beyond a single workload — enterprise budgets, chargeback, cost policies across many subscriptions — bring in the Cloud Adoption Framework and FinOps. See [Where the pillar fits: CAF, WAF and FinOps](/waf-cost-opt/01-cost-optimization-deep-dive/#where-the-pillar-fits-caf-waf-and-finops).
 
 > The next section dives deep into the **Cost Optimization pillar** — its design principles, checklist, tradeoffs, and maturity model.
 

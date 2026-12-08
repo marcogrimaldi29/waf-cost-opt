@@ -2,7 +2,7 @@
 layout: default
 title: "02 — Savings Opportunities"
 nav_order: 4
-description: "Azure rate optimization strategies — Reservations, Savings Plans, Azure Hybrid Benefit, Spot VMs, Dev/Test pricing, licensing programs, and regional pricing."
+description: "Azure rate optimization strategies — Reservations, Savings Plans for compute and databases, Azure Hybrid Benefit, Spot VMs, Dev/Test pricing, licensing programs, and regional pricing."
 permalink: /02-savings-opportunities/
 mermaid: true
 ---
@@ -25,9 +25,20 @@ mermaid: true
 
 Rate optimisation is about getting **better prices for the same resources** — without changing your architecture or functionality. This is often the fastest path to measurable savings and maps directly to checklist item **CO:05** (Get the best rates from providers).
 
-The strategies on this page can be applied immediately and typically deliver savings of **20–72%** depending on the commitment type, term length, and resource.
+Savings vary widely by mechanism, term, resource, and region — see the comparison table below. Before committing, **right-size first**: commitments lock in whatever you are running today.
 
 > **Official documentation:** [Get the best rates from providers](https://learn.microsoft.com/en-us/azure/well-architected/cost-optimization/get-best-rates)
+
+### Rate Optimisation Approach (from CO:05)
+
+| Step | Guidance |
+|------|----------|
+| **Take an inventory** | List workload components and rank expenses from most to least expensive — start with the biggest cost drivers |
+| **Check component permanence** | Only commit for components you expect to keep for at least the full term |
+| **Commit gradually** | Increase commitments in stages as usage stabilises, and align end dates so commitments can be consolidated at renewal |
+| **Remove underuse** | Watch amortised vs. actual cost and utilisation alerts; rescope (for example to shared), trade in, or cancel underused commitments |
+| **Work with purchasing and licensing teams** | Share usage forecasts so agreements, price sheets, and renewals reflect real demand |
+| **Use preproduction and trial offers** | Dev/Test pricing, trial offers, and bundles can lower the cost of non-production work |
 
 ---
 
@@ -49,25 +60,26 @@ flowchart TD
 
 | Mechanism | Savings Range | Commitment | Flexibility | Best For |
 |-----------|:------------:|:----------:|:-----------:|----------|
-| **Reservations** | Up to **72%** | 1 or 3 years | Low — specific resource/region/size | Stable, predictable workloads |
-| **Savings Plans** | Up to **65%** | 1 or 3 years | High — broad compute coverage | Diverse or evolving compute |
-| **Azure Hybrid Benefit** | Up to **85%** (combined) | Existing licences | Medium | Customers with Windows/SQL/Linux licences |
+| **Reservations** | Up to **72%** | 1 or 3 years | Low–medium — specific product and region (VM instance size flexibility within a series) | Stable, predictable workloads |
+| **Savings Plan for compute** | Up to **65%** | 1 or 3 years | High — any eligible compute service, any region | Diverse or evolving compute |
+| **Savings Plan for databases** | Up to **35%** | 1 or 3 years | High — any eligible database service, any region | Diverse or evolving database estates |
+| **Azure Hybrid Benefit** | Up to **80%** (Windows Server) / **85%** (SQL Server) when combined with reservations | Existing licences with Software Assurance or qualifying subscriptions | Medium | Customers with Windows Server, SQL Server, RHEL, or SUSE licences |
 | **Spot VMs** | Up to **90%** | None | Very high — can be evicted | Fault-tolerant, batch, stateless |
-| **Dev/Test Pricing** | Varies | None | High | Non-production environments |
-| **Regional Pricing** | 10–30% | None | Varies | Workloads without region constraints |
+| **Dev/Test Pricing** | Varies by service | None | High | Non-production environments |
+| **Regional Pricing** | Varies by region and service | None | Varies | Workloads without region constraints |
 
 ---
 
 ## Azure Reservations
 
-Reservations let you **prepay for a fixed amount of capacity** for a 1-year or 3-year term in exchange for a significant discount over pay-as-you-go pricing.
+Reservations let you **commit to a specific resource type** for a 1-year or 3-year term in exchange for a significant discount over pay-as-you-go pricing.
 
 ### How Reservations Work
 
 ```mermaid
 %%{init: {"theme":"dark"}}%%
 flowchart LR
-    A["📋 Analyse usage\n(30+ days)"] --> B["🎯 Identify stable\nresources"]
+    A["📋 Analyse usage\n(recommendations use\n7/30/60-day lookbacks)"] --> B["🎯 Identify stable\nresources"]
     B --> C["🛒 Purchase\nreservation"]
     C --> D["💰 Discount\nautomatically applied"]
     D --> E["🔄 Monitor\nutilisation"]
@@ -75,121 +87,154 @@ flowchart LR
 
 | Aspect | Detail |
 |--------|--------|
-| **Scope** | Single subscription, shared across subscriptions, or management group |
+| **Scope** | Single resource group, single subscription, management group, or shared (billing context) |
 | **Terms** | 1 year or 3 years |
-| **Payment** | Upfront, monthly, or mixed (depends on agreement type) |
+| **Payment** | Upfront or monthly — the total cost is the same |
 | **Discount type** | Billing discount — does not affect runtime state |
-| **Exchangeable** | Yes — you can exchange for a different reservation of equal or greater value |
-| **Refundable** | Yes — early cancellation with pro-rated refund (subject to limits) |
+| **Flexibility** | VM reservations support instance size flexibility within the same series and region |
+| **Exchangeable** | Within the same product family, for a new reservation of equal or greater value — **policy changes on 1 February 2027** (see below) |
+| **Refundable** | Yes — cancellations are capped at **USD 50,000 per rolling 12 months** per billing profile or enrollment |
+
+{: .warning }
+> **Reservation exchange policy change (1 February 2027):** reservations bought **on or after** that date can't be exchanged if the service is also covered by savings plans (for example VMs, App Service, SQL Database). Reservations bought **before** it keep the right to **one final exchange**; renewals count as new purchases. Trading a reservation in for a savings plan remains allowed at any time, and services without savings plan coverage (such as Azure VMware Solution) aren't affected. See [Changes to the Azure reservation exchange policy](https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/reservation-exchange-policy-changes).
 
 ### Resources That Support Reservations
 
 | Category | Examples |
 |----------|---------|
-| **Compute** | Virtual Machines, Azure Dedicated Host, Azure VMware Solution, Azure App Service (Isolated tier, Premium v3) |
-| **Storage** | Azure Blob (reserved capacity), Azure Files, Azure Managed Disks |
-| **Databases** | Azure SQL Database, Azure Cosmos DB, Azure Database for PostgreSQL/MySQL |
-| **Networking** | Azure ExpressRoute |
-| **Analytics** | Azure Synapse Analytics, Azure Data Explorer |
-| **Other** | Azure Red Hat OpenShift |
+| **Compute** | Virtual Machines, Azure Dedicated Host, Azure VMware Solution, Azure App Service (Premium v3 and later, Isolated v2 and later) |
+| **Storage** | Azure Blob Storage and ADLS Gen2 (reserved capacity), Azure Files, Managed Disks (Premium SSD P30 and larger), Azure Backup storage, Azure NetApp Files |
+| **Databases** | Azure SQL Database, Azure SQL Managed Instance, Azure Cosmos DB, Azure Database for PostgreSQL/MySQL, Azure Cache for Redis / Azure Managed Redis |
+| **Analytics & data** | Azure Synapse Analytics, Azure Data Explorer, Microsoft Fabric capacity, Azure Databricks (pre-purchase), Azure Data Factory data flows |
+| **AI** | Microsoft Foundry provisioned throughput |
+| **Other** | Azure Red Hat OpenShift, Red Hat and SUSE software plans |
+
+> **Full list:** [What are Azure Reservations?](https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/save-compute-costs-reservations)
 
 ### When to Use Reservations
 
-- **Stable, predictable workloads** — VMs that run 24/7, databases with consistent DTU/vCore usage
-- **Production environments** — workloads you know will run for 1+ years
-- **Start with the minimum consistent usage** — commit to the baseline, cover spikes with pay-as-you-go
+- **Stable, predictable workloads** — VMs that run 24/7, databases with consistent vCore usage
+- **Production environments** — workloads you know will run for the full term
+- **Start with the minimum consistent usage** — commit to the baseline, cover spikes with pay-as-you-go or a savings plan
 
-> Start with reservations for your most stable, highest-spend resources. Microsoft recommends reviewing at least 30 days of usage data before committing.
+> **How recommendations are calculated:** reservation recommendations simulate your usage over the last **7, 30, and 60 days**. Right-size first and start with your most stable, highest-spend resources. See [Reservation recommendations](https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/reserved-instance-purchase-recommendations).
 
 ---
 
 ## Azure Savings Plans
 
-Savings Plans offer a **flexible, commitment-based discount** that applies across a broad range of compute services. You commit to a fixed hourly spend (in USD or local currency for EA) for 1 or 3 years.
+Savings Plans offer a **flexible, commitment-based discount**: you commit to a fixed **hourly spend** for 1 or 3 years, and Azure applies discounted rates to eligible usage across services and regions until the commitment is used each hour. Unused commitment in an hour can't be carried forward.
+
+There are **two types**:
+
+| Type | Max discount | Covered services |
+|------|:------------:|-----------------|
+| **Savings plan for compute** | Up to **65%** | Virtual Machines, App Service, Azure Functions **Premium plan**, Container Instances, Dedicated Host, Container Apps, Spring Apps Enterprise |
+| **Savings plan for databases** | Up to **35%** | Azure SQL Database (including serverless and Hyperscale), SQL Managed Instance, Azure Database for PostgreSQL and MySQL, Cosmos DB, Azure DocumentDB, Database Migration Service, SQL Server hourly licences on Azure VMs and Azure Arc |
+
+| Aspect | Detail |
+|--------|--------|
+| **Commitment currency** | USD for MCA and MPA (CSP) customers; local currency for EA — always billed in local currency |
+| **Payment** | Upfront or monthly — the total cost is the same |
+| **Scope** | Single resource group, single subscription, management group, or shared |
+| **Cancellation** | Savings plans **can't be cancelled, refunded, or exchanged** |
+| **Pricing** | Savings plan prices can change on the first day of a month; current pricing applies to existing plans |
+| **Trade-in** | Eligible reservations can be traded in for a savings plan |
+
+> **Official documentation:** [What are savings plans?](https://learn.microsoft.com/en-us/azure/cost-management-billing/savings-plan/savings-plan-overview)
 
 ### Reservations vs. Savings Plans
 
 | Dimension | Reservations | Savings Plans |
 |-----------|:------------:|:-------------:|
-| **Commitment** | Specific resource (VM size, region, OS) | Hourly $ amount on compute |
-| **Flexibility** | Low — tied to specific parameters | High — covers VMs, App Service, Functions, Container Instances |
-| **Max discount** | Up to **72%** | Up to **65%** |
-| **Scope** | Subscription, shared, or management group | Subscription, shared, or management group |
-| **Best for** | Known, stable resources | Diverse or changing compute |
-| **Stacking** | Can combine with Savings Plans | Can combine with Reservations |
+| **Commitment** | Specific product configuration (e.g. VM series and region) | Hourly spend on eligible compute or database usage |
+| **Flexibility** | Low–medium — tied to specific attributes | High — any eligible service and region within the plan type |
+| **Max discount** | Up to **72%** | Up to **65%** (compute) / **35%** (databases) |
+| **Scope** | Resource group, subscription, management group, or shared | Resource group, subscription, management group, or shared |
+| **Best for** | Known, stable resources | Dynamic or evolving workloads |
+| **Cancellation** | Refund within the USD 50,000 annual cap | Not cancellable |
+| **Using both** | Applied **first** to matching usage | Covers **remaining** eligible usage — the same usage is never discounted twice |
 
 ### Decision Flow
 
 ```mermaid
 %%{init: {"theme":"dark","themeVariables":{"primaryTextColor":"#ffffff","nodeBorder":"#27ae60","mainBkg":"#0d2136"}}}%%
 flowchart TD
-    START["🎯 Resource with\npredictable usage?"]
+    RS["📏 Right-size first"]
+    RS --> START["🎯 Resource with\npredictable usage?"]
     START -->|"Yes — specific\nresource/size/region"| RES["🔒 Use Reservation\n(up to 72% savings)"]
-    START -->|"Yes — diverse compute\nor changing sizes"| SP["📊 Use Savings Plan\n(up to 65% savings)"]
+    START -->|"Yes — diverse or\nchanging services"| SP["📊 Use Savings Plan\n(compute up to 65%,\ndatabases up to 35%)"]
     START -->|"No — variable or\nshort-term"| PAYG["💳 Stay on\nPay-As-You-Go"]
-    RES --> STACK["🔄 Stack remaining\nspend with Savings Plan"]
+    RES --> STACK["🔄 Cover remaining eligible\nusage with a Savings Plan"]
     style RES fill:#27ae60,color:#fff
     style SP fill:#2ecc71,color:#fff
 ```
 
-> **Stacking strategy:** Use Reservations first for your most predictable resources (highest discount), then cover remaining variable compute with a Savings Plan.
+> **Combining both:** Use Reservations for your most stable resources (highest discount), then cover remaining eligible usage with a Savings Plan. Reservations are applied first; the savings plan only discounts usage the reservations don't cover. After buying one, **wait at least seven days** before buying the other, so that recommendations reflect the purchase. See [Decide between a savings plan and a reservation](https://learn.microsoft.com/en-us/azure/cost-management-billing/savings-plan/decide-between-savings-plan-reservation).
 
 ---
 
 ## Azure Hybrid Benefit (AHB)
 
-Azure Hybrid Benefit allows you to **use existing on-premises licences** to cover the cost of running resources in Azure — reducing the licence component of the bill.
+Azure Hybrid Benefit allows you to **use eligible on-premises licences** to cover the licence component of resources in Azure — you pay only the base compute rate.
 
 ### Eligible Licences
 
-| Licence Source | Azure Benefit | Potential Savings |
-|---------------|---------------|:-----------------:|
-| **Windows Server** with Software Assurance | Run Windows VMs at Linux pricing | Up to **40%** on VMs |
-| **SQL Server** with Software Assurance | Cover SQL licence cost on Azure SQL DB, SQL MI, SQL on VMs | Up to **55%** on SQL |
-| **Linux subscriptions** (RHEL, SUSE) | Apply existing subscriptions to Azure VMs | Varies |
+| Licence Source | Azure Benefit |
+|---------------|---------------|
+| **Windows Server** Standard or Datacenter core licences with active Software Assurance (or qualifying subscription licences) | Run Windows Server VMs at the base (Linux) compute rate; also applies to Azure Dedicated Host, AKS Windows nodes, and Azure Local |
+| **SQL Server** Standard or Enterprise core licences with active Software Assurance (or qualifying subscription licences) | Cover the SQL licence cost on Azure SQL Database (vCore provisioned), SQL Managed Instance, SQL Server on Azure VMs, and SSIS in Azure Data Factory |
+| **Linux subscriptions** (RHEL, SUSE) | Apply existing subscriptions to Azure VMs |
 
-### Stacking AHB with Other Discounts
+> **Official documentation:** [Azure Hybrid Benefit](https://azure.microsoft.com/pricing/offers/hybrid-benefit/) · [AHB for Windows Server](https://learn.microsoft.com/en-us/windows-server/get-started/azure-hybrid-benefit) · [AHB for Azure SQL](https://learn.microsoft.com/en-us/azure/azure-sql/azure-hybrid-benefit)
 
-AHB can be **combined** with Reservations and Savings Plans for maximum savings:
+### Combining AHB with Other Discounts
+
+AHB covers the **licence**; Reservations and Savings Plans discount the **compute**. Combined, they deliver the largest savings:
 
 ```mermaid
 %%{init: {"theme":"dark"}}%%
 flowchart LR
     PAYG["💳 Pay-As-You-Go\n(baseline price)"]
-    PAYG -->|"Apply AHB"| AHB["🔄 AHB\n(save on licence)"]
-    AHB -->|"Add Reservation"| COMBO["💰 Combined\n(up to 85% savings)"]
+    PAYG -->|"Apply AHB"| AHB["🔄 AHB\n(licence cost removed)"]
+    AHB -->|"Add Reservation"| COMBO["💰 Combined\n(up to 80% Windows,\nup to 85% SQL)"]
 ```
 
-| Scenario | Components | Approximate Savings |
-|----------|-----------|:-------------------:|
+| Scenario | Components | Savings vs. pay-as-you-go |
+|----------|-----------|:-------------------------:|
 | Windows VM (pay-as-you-go) | None | 0% |
-| Windows VM + AHB | AHB only | ~40% |
-| Windows VM + Reservation | RI only | ~50–72% |
-| Windows VM + AHB + Reservation | Stacked | Up to **80%+** |
-| SQL DB + AHB + Reservation | Stacked | Up to **85%** |
+| Windows VM + AHB | Licence removed | Varies by VM size (licence share of the price) |
+| Windows VM + AHB + Reservation | Combined | Up to **80%** |
+| SQL + AHB + Reservation | Combined | Up to **85%** |
 
 ### CSA Tips for AHB
 
-- **Ask early:** "Do you have existing Windows Server or SQL Server licences with Software Assurance?"
-- **Check eligibility:** Not all licence types qualify — Enterprise Agreement and Server/CAL licences are typical
-- **Centralised tracking:** Recommend the customer use Azure Hybrid Benefit management in the Azure portal to track assignments
-- **Compliance:** Ensure the customer is not double-licensing (using the same licence on-premises and in Azure simultaneously beyond allowed limits)
+- **Ask early:** "Do you have Windows Server or SQL Server *core* licences with active Software Assurance, or qualifying subscription licences?"
+- **Check eligibility:** AHB requires core-based licences with SA or subscriptions — Server/CAL licences don't qualify, and an Enterprise Agreement is a purchasing vehicle, not a licence type. Each Windows Server VM needs a minimum of 8 core licences
+- **Plan the migration window:** dual-use rights let you run licences on-premises and in Azure during migration — typically **180 days** (Windows Server Datacenter VMs have longer rights; check the product terms)
+- **Mind the SQL fine print:** for Azure SQL Database, AHB applies to the **vCore provisioned** tier — not DTU or serverless
+- **Centralised tracking:** Azure portal centralised management of AHB applies to **SQL Server** licences; track Windows Server assignments in your licence management process
+- **Compliance:** ensure licences aren't double-used beyond the allowed dual-use period
 
 ---
 
 ## Spot VMs
 
-Spot VMs provide access to **unused Azure compute capacity** at deeply discounted prices — up to **90% off** pay-as-you-go. However, Azure can **evict** Spot VMs at any time when it needs the capacity back.
+Spot VMs provide access to **unused Azure compute capacity** at deeply discounted prices — up to **90% off** pay-as-you-go. However, Azure can **evict** Spot VMs when it needs the capacity back or when the price exceeds your maximum.
 
 ### Spot VM Characteristics
 
 | Aspect | Detail |
 |--------|--------|
 | **Discount** | Up to 90% off pay-as-you-go |
-| **Eviction** | Azure can reclaim the VM with 30 seconds notice |
+| **Eviction notice** | At least 30 seconds, delivered via Azure Scheduled Events (best effort) |
+| **Eviction types** | Capacity (Azure needs it back) or price (current price exceeds your max price; set max price to -1 to evict only for capacity) |
+| **Eviction policy** | Deallocate (default — you keep paying for disks) or Delete |
 | **Commitment** | None — fully consumption-based |
 | **Availability** | Depends on region, VM size, and time of day |
 | **SLA** | No availability SLA |
+
+> **Official documentation:** [Azure Spot Virtual Machines](https://learn.microsoft.com/en-us/azure/virtual-machines/spot-vms)
 
 ### When to Use Spot VMs
 
@@ -218,46 +263,47 @@ flowchart TD
 
 ## Dev/Test Pricing
 
-Azure offers **discounted rates for non-production environments** through the Dev/Test subscription offer, available to Visual Studio subscribers.
+Azure offers **discounted rates for non-production environments** through Dev/Test subscription offers for Visual Studio subscribers.
 
 | Feature | Detail |
 |---------|--------|
-| **Eligibility** | Visual Studio Enterprise, Professional, or Test Professional subscribers |
-| **Discounts** | No licence charges for Windows VMs, reduced rates on various services |
-| **SLA** | No SLA — intended for development and testing only |
-| **Governance** | Should be separated from production subscriptions |
+| **Eligibility** | Active Visual Studio subscribers (Enterprise, Professional, Test Professional) and MSDN Platforms — everyone using a Dev/Test subscription must have an active subscription |
+| **Offers** | Enterprise Dev/Test (requires an EA), Pay-As-You-Go Dev/Test, Azure plan for Dev/Test (MCA, via a Microsoft representative), plus individual monthly Visual Studio credits |
+| **Discounts** | No Windows licence charges on VMs, reduced rates on various services |
+| **SLA** | No financially backed SLA — intended for development and testing only |
+| **Governance** | Keep separate from production subscriptions |
 
 ### What Dev/Test Pricing Covers
 
 - **Windows VMs** — run at Linux pricing (no Windows licence fee)
 - **Azure SQL Database** — reduced rates
-- **Azure App Service** — discounted tiers
-- **Other PaaS services** — various discounts apply
+- **Azure App Service** and **Logic Apps** — discounted rates
+- **Other services** — such as Cloud Services and HDInsight; check the pricing page for each service
 
-> **Ensure separation:** Dev/Test subscriptions should not run production workloads. Use Azure Policy or management group restrictions to enforce this.
+> **Ensure separation:** Dev/Test subscriptions must not run production workloads. Reservations and savings plans with a shared or management group scope also apply to Dev/Test subscriptions.
 
 ---
 
 ## Regional Pricing
 
-Azure pricing varies by region. Deploying resources in lower-cost regions can provide **10–30% savings** on the same services.
+Azure pricing varies by region, so the same configuration can cost noticeably less elsewhere. The difference depends on the service and region pair — always compare for your specific configuration.
 
 ### When to Consider Regional Pricing
 
 | Scenario | Guidance |
 |----------|----------|
-| **Pre-production environments** | Often have no data residency or latency constraints — deploy to cheapest available region |
+| **Pre-production environments** | Often have no data residency or latency constraints — consider lower-cost regions |
 | **Disaster recovery** | DR region may have different pricing — compare before selecting |
-| **Batch/analytics workloads** | Data processing with no user-facing latency requirements can use any region |
+| **Batch/analytics workloads** | Data processing with no user-facing latency requirements can often use any region |
 | **Production** | Data residency, compliance, and latency usually constrain region choice |
 
 ### How to Compare Regional Pricing
 
 1. Use the **Azure Pricing Calculator** — select different regions for the same configuration
-2. Check the **Azure retail prices API** for programmatic comparison
-3. Review **Azure Advisor** recommendations for region-based savings
+2. Use the **[Azure Retail Prices API](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices)** for programmatic comparison
+3. For Spot VMs, compare prices and eviction rates across regions in the Azure portal when creating the VM
 
-> **Tradeoff:** Using a different region for DR or pre-production can save money but increases networking complexity and may affect data residency compliance.
+> **Tradeoff:** Using a different region for DR or pre-production can save money but increases networking complexity, may add data transfer charges, and may affect data residency compliance.
 
 ---
 
@@ -267,17 +313,19 @@ Beyond individual savings mechanisms, Microsoft offers several **licensing and p
 
 | Program | Description |
 |---------|-------------|
-| **Enterprise Agreement (EA)** | Multi-year organisational commitment with upfront Azure Prepayment (formerly monetary commitment), access to reduced pricing |
-| **Microsoft Customer Agreement (MCA)** | Flexible, self-service agreement with pay-as-you-go or commitment options |
-| **Cloud Solution Provider (CSP)** | Purchase through a partner who bundles services and may offer additional discounts |
-| **Microsoft Products and Services Agreement (MPSA)** | Volume licensing for organisations of all sizes |
+| **Enterprise Agreement (EA)** | Multi-year organisational agreement with upfront **Azure Prepayment** (previously monetary commitment) and negotiated pricing |
+| **Microsoft Customer Agreement (MCA)** | Simplified agreement for buying Azure, used for both self-service and Microsoft-negotiated purchases; consumption commitments are typically made through a **Microsoft Azure Consumption Commitment (MACC)** |
+| **Cloud Solution Provider (CSP)** | Buy through a partner who bundles services and support; the partner manages reservation exchanges and refunds |
+| **Microsoft Products and Services Agreement (MPSA) / Open Value** | Volume licensing agreements for software licences and Software Assurance |
 | **Software Assurance** | Enables Azure Hybrid Benefit, License Mobility, and other migration benefits |
+
+> **EA and MCA:** Direct EA customers can move to an MCA at renewal; indirect EA customers typically transition to CSP. Check the customer's agreement timeline when planning long commitments. See [Set up your MCA billing account](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/mca-setup-account).
 
 ### CSA Tips for Licensing Conversations
 
 - **Engage the customer's licensing team early** — they may have untapped benefits in existing agreements
 - **Check Software Assurance status** — this unlocks AHB and License Mobility
-- **Align reservation purchases with EA renewal cycles** — better budget planning and negotiation leverage
+- **Align commitment purchases with agreement renewal cycles** — better budget planning and negotiation leverage
 - **Consider the total cost of ownership** — licensing is part of the broader cost model, not just the Azure bill
 
 ---
@@ -286,13 +334,15 @@ Beyond individual savings mechanisms, Microsoft offers several **licensing and p
 
 | Question | Recommendation |
 |----------|---------------|
-| Stable VM running 24/7 for 1+ years? | **Reservation** (1y or 3y) |
-| Diverse compute changing sizes/services? | **Savings Plan** |
-| Have Windows Server/SQL licences with SA? | **Azure Hybrid Benefit** |
+| Resources oversized or idle? | **Right-size or remove first** — then commit |
+| Stable VM or database running 24/7 for the full term? | **Reservation** (1y or 3y) |
+| Diverse compute changing sizes/services/regions? | **Savings Plan for compute** |
+| Diverse database estate (SQL, PostgreSQL, MySQL, Cosmos DB)? | **Savings Plan for databases** |
+| Have Windows Server/SQL Server core licences with SA? | **Azure Hybrid Benefit** |
 | Fault-tolerant batch job? | **Spot VMs** |
 | Non-production environment? | **Dev/Test pricing** |
-| No region constraints? | **Deploy to lower-cost region** |
-| High spend with EA/CSP? | **Negotiate volume discounts** |
+| No region constraints? | **Compare regional prices** |
+| High spend with EA/MCA/CSP? | **Negotiate commitments and volume discounts** |
 
 ---
 

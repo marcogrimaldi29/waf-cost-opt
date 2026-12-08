@@ -29,7 +29,9 @@ mermaid: true
 
 These notes serve as a **companion reference** to the official Azure Well-Architected Framework documentation, focusing on the **Cost Optimization pillar**. They are designed for **Cloud Solution Architects** involved in customer conversations around WAF reviews, cost governance, and financial optimization on Azure.
 
-The content covers the full scope of Cost Optimization — from design principles and the official checklist, through practical savings mechanisms (Reservations, Savings Plans, Azure Hybrid Benefit), to the tools and governance practices that make cost discipline sustainable.
+The content covers the full scope of Cost Optimization — from how the pillar fits with the Cloud Adoption Framework and FinOps, through design principles and the official checklist, practical savings mechanisms (Reservations, Savings Plans for compute and databases, Azure Hybrid Benefit), to the tools and governance practices that make cost discipline sustainable.
+
+> 📅 **Content last aligned with Microsoft Learn:** December 2026
 
 ---
 
@@ -63,31 +65,31 @@ flowchart TD
 
 <div style="border:1px solid #2ecc71; border-radius:8px; padding:1rem; background:#0d1b2a;">
 <h3 style="margin-top:0;">📐 01 — Cost Optimization Deep Dive</h3>
-<p>Design principles, the CO:01–CO:14 checklist, tradeoffs with other pillars, and the maturity model.</p>
+<p>Where the pillar fits with CAF and FinOps, design principles, the CO:01–CO:14 checklist, tradeoffs, the five-level maturity model, and design patterns.</p>
 <a href="/waf-cost-opt/01-cost-optimization-deep-dive/" class="btn btn-outline fs-5">Read →</a>
 </div>
 
 <div style="border:1px solid #58d68d; border-radius:8px; padding:1rem; background:#0d1b2a;">
 <h3 style="margin-top:0;">💵 02 — Savings Opportunities</h3>
-<p>Azure Reservations, Savings Plans, Azure Hybrid Benefit, Spot VMs, Dev/Test pricing, and licensing strategies.</p>
+<p>Azure Reservations, Savings Plans for compute and databases, Azure Hybrid Benefit, Spot VMs, Dev/Test pricing, and licensing strategies.</p>
 <a href="/waf-cost-opt/02-savings-opportunities/" class="btn btn-outline fs-5">Read →</a>
 </div>
 
 <div style="border:1px solid #1abc9c; border-radius:8px; padding:1rem; background:#0d1b2a;">
 <h3 style="margin-top:0;">🔧 03 — Tools & Calculators</h3>
-<p>Azure Pricing Calculator, TCO Calculator, Microsoft Cost Management, Azure Advisor, and reporting.</p>
+<p>Azure Pricing Calculator, Azure Catalyst business case, Microsoft Cost Management, Azure Advisor, and the FinOps toolkit.</p>
 <a href="/waf-cost-opt/03-tools/" class="btn btn-outline fs-5">Read →</a>
 </div>
 
 <div style="border:1px solid #16a085; border-radius:8px; padding:1rem; background:#0d1b2a;">
 <h3 style="margin-top:0;">🛡️ 04 — Governance & Automation</h3>
-<p>Budgets, spending guardrails, tagging strategies, Azure Policy, and cost automation.</p>
+<p>CAF cost governance, landing zone organisation, budgets and alerts, tagging, Azure Policy, and cost automation.</p>
 <a href="/waf-cost-opt/04-governance-automation/" class="btn btn-outline fs-5">Read →</a>
 </div>
 
 <div style="border:1px solid #0e6655; border-radius:8px; padding:1rem; background:#0d1b2a;">
 <h3 style="margin-top:0;">📘 05 — FinOps Appendix</h3>
-<p>FinOps framework overview, glossary of financial and cloud cost terms, and key acronyms for CSA conversations.</p>
+<p>FinOps Framework principles, phases, domains and capabilities, maturity, plus a glossary and key acronyms for CSA conversations.</p>
 <a href="/waf-cost-opt/05-appendix-finops/" class="btn btn-outline fs-5">Read →</a>
 </div>
 
