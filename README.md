@@ -7,6 +7,7 @@
 > - 📅 **Notes Version:** 2026 (updated as the framework evolves) — content last aligned with Microsoft Learn in December 2026
 > - 🌐 **Published site:** [Azure Well-Architected Framework: Cost Optimization — Deep Dive](https://marcogrimaldi29.com/waf-cost-opt/)
 > - ✍️ **Author:** [Marco Grimaldi](https://www.linkedin.com/in/marco-grimaldi29/)
+> - ♿ **Accessibility:** WCAG 2.2 AA is the goal, and the [accessibility statement](.github/ACCESSIBILITY.md) covers how the site was checked and how to report a barrier
 
 ---
 

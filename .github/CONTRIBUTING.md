@@ -32,7 +32,7 @@ Every report fits one of the five types in the issue template:
 ## 🔎 Before You Open an Issue
 
 - **Search the existing issues**, [open and closed](https://github.com/marcogrimaldi29/waf-cost-opt/issues?q=is%3Aissue). If yours is already there, add a 👍 reaction or a comment with anything new rather than opening a duplicate.
-- **Check the date.** The notes were written against the Microsoft documentation as it stood in **May 2026**. Microsoft Learn articles show a **Last updated on** date at the bottom of the page, so if the article you're comparing against has been updated since then, say so in the issue — it tells me which version to compare against.
+- **Check the date.** The notes were written against the Microsoft documentation as it stood in **December 2026**. Microsoft Learn articles show a **Last updated on** date at the bottom of the page, so if the article you're comparing against has been updated since then, say so in the issue — it tells me which version to compare against.
 - **Check the current docs.** A quick look at the [Cost Optimization pillar](https://learn.microsoft.com/en-us/azure/well-architected/cost-optimization/) usually confirms whether the guidance has changed, and gives you the link the issue asks for. For prices and discounts, the [Azure Pricing Calculator](https://azure.microsoft.com/pricing/calculator) and each service's pricing page are the source of truth.
 - **One problem per issue.** Separate issues are easier to track, fix and close. Several typos on the same page can go in one issue.
 - **For a site bug, hard-refresh first** (Ctrl+F5, or Cmd+Shift+R on a Mac) in case your browser is showing an older copy of the page.
@@ -52,6 +52,7 @@ Every report fits one of the five types in the issue template:
 - **The text as the notes have it**, quoted, so it can be found even if the page has moved on
 - **An official source** for any content change — Microsoft Learn or an Azure pricing page is best, and for FinOps terms, the [FinOps Foundation](https://www.finops.org/). A report without one may take longer, because every change has to be checked against the documentation before it goes in
 - **For bugs and device issues:** the steps to reproduce it, what you expected and what happened instead, the device, operating system and browser, and a screenshot if it shows the problem
+- **For an accessibility barrier:** start the title with **"Accessibility:"** and say what you were trying to do and what got in the way. The [accessibility statement](https://github.com/marcogrimaldi29/waf-cost-opt/blob/main/.github/ACCESSIBILITY.md) explains what helps and what the site already supports
 - **Your proposed wording**, if you have it. With pull requests turned off, this is the closest thing to suggesting an edit directly
 
 ## 🚫 Out of Scope
@@ -62,7 +63,7 @@ To keep the notes accurate and the issue tracker useful, please don't open issue
 - **Anything private.** Issues are public, so leave out customer names, subscription and tenant IDs, invoices, cost exports and negotiated prices, including in screenshots.
 - **Unofficial sources.** Third-party blog posts, reseller price lists and AI chat answers aren't accepted as the source for a content change.
 - **Promotion.** Links to courses, cost-management or FinOps tools and services, affiliate links and paid placements won't be added.
-- **Security vulnerabilities.** Please [report these privately](https://github.com/marcogrimaldi29/waf-cost-opt/security/advisories/new), as described in the [security policy](SECURITY.md), not in a public issue.
+- **Security vulnerabilities.** Please [report these privately](https://github.com/marcogrimaldi29/waf-cost-opt/security/advisories/new), as described in the [security policy](https://github.com/marcogrimaldi29/waf-cost-opt/blob/main/.github/SECURITY.md), not in a public issue.
 
 ## 🔄 What Happens Next
 
@@ -74,11 +75,11 @@ To keep the notes accurate and the issue tracker useful, please don't open issue
 
 ## 🤝 Code of Conduct
 
-By opening, commenting on or reacting to issues here, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Comments that are abusive, spam or promotional may be hidden, edited or locked.
+By opening, commenting on or reacting to issues here, you agree to follow the [Code of Conduct](https://github.com/marcogrimaldi29/waf-cost-opt/blob/main/.github/CODE_OF_CONDUCT.md). Comments that are abusive, spam or promotional may be hidden, edited or locked.
 
 ## 🔒 Security
 
-Found a security problem with the site or this repo? Please don't report it in a public issue. Use [Report a vulnerability](https://github.com/marcogrimaldi29/waf-cost-opt/security/advisories/new) instead, so only you and I can see it. The [security policy](SECURITY.md) has the details.
+Found a security problem with the site or this repo? Please don't report it in a public issue. Use [Report a vulnerability](https://github.com/marcogrimaldi29/waf-cost-opt/security/advisories/new) instead, so only you and I can see it. The [security policy](https://github.com/marcogrimaldi29/waf-cost-opt/blob/main/.github/SECURITY.md) has the details.
 
 ---
 
