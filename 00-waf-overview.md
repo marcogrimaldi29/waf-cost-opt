@@ -36,14 +36,16 @@ WAF is **not a checklist to pass** — it is a continuous improvement model. It 
 ```mermaid
 %%{init: {"theme":"dark","themeVariables":{"primaryTextColor":"#ffffff","secondaryTextColor":"#e8eaed","nodeBorder":"#27ae60","mainBkg":"#0d2136"}}}%%
 flowchart TD
+    accTitle: The five pillars of the Azure Well-Architected Framework
+    accDescr: The framework has five pillars, Reliability, Security, Cost Optimization, Operational Excellence and Performance Efficiency, with Cost Optimization highlighted.
     WAF["🏗️ Azure Well-Architected\nFramework"]
     WAF --> RE["🔒 Reliability"]
     WAF --> SE["🛡️ Security"]
     WAF --> CO["💰 Cost Optimization"]
     WAF --> OE["⚙️ Operational Excellence"]
     WAF --> PE["🚀 Performance Efficiency"]
-    style WAF fill:#27ae60,color:#fff,stroke:#1e8449
-    style CO fill:#2ecc71,color:#fff,stroke:#27ae60
+    style WAF fill:#1e8449,color:#fff,stroke:#27ae60
+    style CO fill:#196f3d,color:#fff,stroke:#27ae60
 ```
 
 | Pillar | Focus | Key Question |
@@ -80,6 +82,8 @@ The pillars are interconnected and require **deliberate tradeoffs**. Optimising 
 ```mermaid
 %%{init: {"theme":"dark","themeVariables":{"primaryTextColor":"#ffffff","nodeBorder":"#27ae60","mainBkg":"#0d2136"}}}%%
 flowchart LR
+    accTitle: How Cost Optimization trades off against the other pillars
+    accDescr: Cost Optimization trades off with Reliability over resiliency versus spending, with Security over controls versus licensing, with Operational Excellence over automation versus tooling cost, and with Performance Efficiency over capacity versus overprovisioning.
     CO["💰 Cost\nOptimization"]
     RE["🔒 Reliability"]
     SE["🛡️ Security"]
@@ -114,13 +118,15 @@ Organisation-wide concerns — adoption strategy, governance, landing zones, and
 ```mermaid
 %%{init: {"theme":"dark","themeVariables":{"primaryTextColor":"#ffffff","nodeBorder":"#27ae60","mainBkg":"#0d2136"}}}%%
 flowchart TD
+    accTitle: Where WAF applies in the Azure estate
+    accDescr: The organisation, run under CAF, sets up a management group hierarchy that holds a platform landing zone for shared services and workload landing zones for dev, test and prod subscriptions. WAF applies to the workload, which receives shared services and guardrails from the platform landing zone.
     ORG["🏢 Organisation\n(CAF: strategy, governance,\nportfolio cost management)"]
     ORG --> MG["📁 Management group hierarchy\n(policies & RBAC inherited)"]
     MG --> PLZ["🧱 Platform landing zone\n(shared services)"]
     MG --> WLZ["📦 Workload landing zone\n(subscriptions: dev, test, prod)"]
     WLZ --> WL["🎯 Workload\n(WAF applies here)"]
     PLZ -.->|"shared services\n& guardrails"| WL
-    style WL fill:#2ecc71,color:#fff,stroke:#27ae60
+    style WL fill:#196f3d,color:#fff,stroke:#27ae60
 ```
 
 > **Terminology:** In October 2026, CAF renamed *application landing zones* to **workload landing zones**. Some WAF pages still use the older term.
@@ -150,6 +156,8 @@ Microsoft provides a **free, self-service assessment tool** — the **Azure Well
 ```mermaid
 %%{init: {"theme":"dark"}}%%
 flowchart LR
+    accTitle: The WAF assessment process
+    accDescr: Select the workload scope, answer the pillar questions, review the scored results, prioritise the recommendations, then implement and reassess.
     A["📝 Select\nworkload scope"] --> B["📋 Answer\npillar questions"]
     B --> C["📊 Review\nscored results"]
     C --> D["🎯 Prioritise\nrecommendations"]

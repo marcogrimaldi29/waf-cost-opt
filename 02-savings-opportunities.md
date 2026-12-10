@@ -47,6 +47,8 @@ Savings vary widely by mechanism, term, resource, and region — see the compari
 ```mermaid
 %%{init: {"theme":"dark","themeVariables":{"primaryTextColor":"#ffffff","nodeBorder":"#27ae60","mainBkg":"#0d2136"}}}%%
 flowchart TD
+    accTitle: Rate optimization strategies on Azure
+    accDescr: Rate optimization branches into Azure Reservations, Azure Savings Plans, Azure Hybrid Benefit, Spot VMs, Dev/Test pricing, licensing programs and regional pricing.
     RATE["💵 Rate Optimization\nStrategies"]
     RATE --> RES["🔒 Azure\nReservations"]
     RATE --> SP["📊 Azure\nSavings Plans"]
@@ -55,7 +57,7 @@ flowchart TD
     RATE --> DEV["🧪 Dev/Test\nPricing"]
     RATE --> LIC["📄 Licensing\nPrograms"]
     RATE --> REG["🌍 Regional\nPricing"]
-    style RATE fill:#2ecc71,color:#fff,stroke:#27ae60
+    style RATE fill:#196f3d,color:#fff,stroke:#27ae60
 ```
 
 | Mechanism | Savings Range | Commitment | Flexibility | Best For |
@@ -79,6 +81,8 @@ Reservations let you **commit to a specific resource type** for a 1-year or 3-ye
 ```mermaid
 %%{init: {"theme":"dark"}}%%
 flowchart LR
+    accTitle: How Azure Reservations work
+    accDescr: Analyse usage with recommendations based on 7, 30 or 60-day lookbacks, identify stable resources, purchase the reservation, let the discount apply automatically, then monitor utilisation.
     A["📋 Analyse usage\n(recommendations use\n7/30/60-day lookbacks)"] --> B["🎯 Identify stable\nresources"]
     B --> C["🛒 Purchase\nreservation"]
     C --> D["💰 Discount\nautomatically applied"]
@@ -160,14 +164,16 @@ There are **two types**:
 ```mermaid
 %%{init: {"theme":"dark","themeVariables":{"primaryTextColor":"#ffffff","nodeBorder":"#27ae60","mainBkg":"#0d2136"}}}%%
 flowchart TD
+    accTitle: Choosing between a Reservation, a Savings Plan and pay-as-you-go
+    accDescr: Right-size first. If usage is predictable for a specific resource, size and region, use a Reservation, then cover the remaining eligible usage with a Savings Plan. If usage is predictable across diverse or changing services, use a Savings Plan. If usage is variable or short-term, stay on pay-as-you-go.
     RS["📏 Right-size first"]
     RS --> START["🎯 Resource with\npredictable usage?"]
     START -->|"Yes — specific\nresource/size/region"| RES["🔒 Use Reservation\n(up to 72% savings)"]
     START -->|"Yes — diverse or\nchanging services"| SP["📊 Use Savings Plan\n(compute up to 65%,\ndatabases up to 35%)"]
     START -->|"No — variable or\nshort-term"| PAYG["💳 Stay on\nPay-As-You-Go"]
     RES --> STACK["🔄 Cover remaining eligible\nusage with a Savings Plan"]
-    style RES fill:#27ae60,color:#fff
-    style SP fill:#2ecc71,color:#fff
+    style RES fill:#1e8449,color:#fff
+    style SP fill:#196f3d,color:#fff
 ```
 
 > **Combining both:** Use Reservations for your most stable resources (highest discount), then cover remaining eligible usage with a Savings Plan. Reservations are applied first; the savings plan only discounts usage the reservations don't cover. After buying one, **wait at least seven days** before buying the other, so that recommendations reflect the purchase. See [Decide between a savings plan and a reservation](https://learn.microsoft.com/en-us/azure/cost-management-billing/savings-plan/decide-between-savings-plan-reservation).
@@ -195,6 +201,8 @@ AHB covers the **licence**; Reservations and Savings Plans discount the **comput
 ```mermaid
 %%{init: {"theme":"dark"}}%%
 flowchart LR
+    accTitle: Stacking Azure Hybrid Benefit with a Reservation
+    accDescr: Start from the pay-as-you-go price, apply Azure Hybrid Benefit to remove the licence cost, then add a Reservation for combined savings of up to 80 percent for Windows and up to 85 percent for SQL.
     PAYG["💳 Pay-As-You-Go\n(baseline price)"]
     PAYG -->|"Apply AHB"| AHB["🔄 AHB\n(licence cost removed)"]
     AHB -->|"Add Reservation"| COMBO["💰 Combined\n(up to 80% Windows,\nup to 85% SQL)"]
@@ -252,11 +260,13 @@ Spot VMs provide access to **unused Azure compute capacity** at deeply discounte
 ```mermaid
 %%{init: {"theme":"dark"}}%%
 flowchart TD
+    accTitle: Handling Spot VM eviction
+    accDescr: When a running Spot VM gets an eviction notice, save state within the 30-second window, then retry on another Spot VM or fall back to a pay-as-you-go VM.
     SPOT["⚡ Spot VM\nRunning"]
     SPOT -->|"Eviction\nnotice"| SAVE["💾 Save state\n(30s window)"]
     SAVE --> RETRY["🔄 Retry on\nother Spot VM"]
     SAVE --> FALLBACK["💳 Fall back to\nPay-As-You-Go VM"]
-    style SPOT fill:#2ecc71,color:#fff,stroke:#27ae60
+    style SPOT fill:#196f3d,color:#fff,stroke:#27ae60
 ```
 
 ---

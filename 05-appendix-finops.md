@@ -55,15 +55,17 @@ FinOps operates as a continuous, iterative cycle of three phases:
 ```mermaid
 %%{init: {"theme":"dark","themeVariables":{"primaryTextColor":"#ffffff","nodeBorder":"#27ae60","mainBkg":"#0d2136"}}}%%
 flowchart LR
+    accTitle: The FinOps lifecycle
+    accDescr: Inform, covering visibility, allocation and planning, leads to Optimize, covering rates and usage, then to Operate, covering governance and process, and back to Inform.
     INFORM["📊 Inform\n(Visibility, Allocation\n& Planning)"]
     OPTIMIZE["🔄 Optimize\n(Rates &\nUsage)"]
     OPERATE["⚙️ Operate\n(Governance &\nProcess)"]
 
     INFORM --> OPTIMIZE --> OPERATE --> INFORM
 
-    style INFORM fill:#2ecc71,color:#fff,stroke:#27ae60
-    style OPTIMIZE fill:#27ae60,color:#fff,stroke:#1e8449
-    style OPERATE fill:#1e8449,color:#fff,stroke:#145a32
+    style INFORM fill:#196f3d,color:#fff,stroke:#27ae60
+    style OPTIMIZE fill:#1e8449,color:#fff,stroke:#27ae60
+    style OPERATE fill:#145a32,color:#fff,stroke:#1e8449
 ```
 
 ### Inform
@@ -132,6 +134,8 @@ FinOps and the WAF Cost Optimization pillar are **complementary frameworks** —
 ```mermaid
 %%{init: {"theme":"dark","themeVariables":{"primaryTextColor":"#ffffff","nodeBorder":"#27ae60","mainBkg":"#0d2136"}}}%%
 flowchart TD
+    accTitle: How FinOps supports WAF Cost Optimization
+    accDescr: FinOps culture and accountability enables the WAF design principles, its processes and governance support the checklist, and its data and reporting feed the Azure tools and services.
     FO["📘 FinOps\n(Organisational Practice)"]
     WAF["🏗️ WAF Cost Optimization\n(Architecture Guidance)"]
 
@@ -147,8 +151,8 @@ flowchart TD
     PROC -.->|"Supports"| CL
     DATA -.->|"Feeds"| TOOL
 
-    style FO fill:#2ecc71,color:#fff,stroke:#27ae60
-    style WAF fill:#27ae60,color:#fff,stroke:#1e8449
+    style FO fill:#196f3d,color:#fff,stroke:#27ae60
+    style WAF fill:#1e8449,color:#fff,stroke:#27ae60
 ```
 
 | FinOps Domain | WAF Checklist Items |
