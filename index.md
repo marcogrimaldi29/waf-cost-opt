@@ -40,6 +40,8 @@ The content covers the full scope of Cost Optimization — from how the pillar f
 ```mermaid
 %%{init: {"theme":"dark","themeVariables":{"primaryTextColor":"#ffffff","secondaryTextColor":"#e8eaed","nodeBorder":"#27ae60","mainBkg":"#0d2136"}}}%%
 flowchart TD
+    accTitle: WAF Cost Optimization at a glance
+    accDescr: The Well-Architected Framework leads to the Cost Optimization pillar, which branches into the five note pages: design principles and checklist, savings opportunities, tools, governance and automation, and the FinOps appendix.
     WAF["🏗️ Well-Architected\nFramework"]
     WAF --> CO["💰 Cost Optimization\nPillar"]
     CO --> DP["📐 Design Principles\n& Checklist"]
@@ -47,8 +49,8 @@ flowchart TD
     CO --> TL["🔧 Tools\n(Cost Mgmt, Advisor)"]
     CO --> GA["🛡️ Governance\n& Automation"]
     CO --> FO["📘 FinOps\nAppendix"]
-    style WAF fill:#27ae60,color:#fff,stroke:#1e8449
-    style CO fill:#2ecc71,color:#fff,stroke:#27ae60
+    style WAF fill:#1e8449,color:#fff,stroke:#27ae60
+    style CO fill:#196f3d,color:#fff,stroke:#27ae60
 ```
 
 ---
@@ -102,6 +104,8 @@ flowchart TD
 ```mermaid
 %%{init: {"theme":"dark"}}%%
 flowchart LR
+    accTitle: Suggested reading order
+    accDescr: The notes read in order from WAF Overview to Cost Optimization Deep Dive, Savings Opportunities, Tools and Calculators, Governance and Automation, and the FinOps Appendix.
     OV["🏗️ WAF\nOverview"]
     DD["📐 Cost Opt\nDeep Dive"]
     SO["💵 Savings\nOpportunities"]
@@ -151,6 +155,6 @@ This site uses **[Umami](https://umami.is/)** for privacy-friendly analytics.
 
 The **[Just the Docs](https://github.com/just-the-docs/just-the-docs)** theme is used for a clean, documentation-style layout. Licensed under [MIT](https://opensource.org/license/MIT).
 
-Created with the help of AI. Model used: **[Claude Opus 4.6](https://www.anthropic.com/news/claude-model-card)**. The content has been reviewed and edited by the author for accuracy and clarity, but may contain errors. Always verify against the latest [Microsoft documentation](https://learn.microsoft.com/en-us/).
+Created with the help of AI, using several versions of **[Claude Opus](https://www.anthropic.com/claude/opus)**. The content has been reviewed and edited by the author for accuracy and clarity, but may contain errors. Always verify against the latest [Microsoft documentation](https://learn.microsoft.com/en-us/).
 
 > *Not affiliated with or endorsed by Microsoft.*

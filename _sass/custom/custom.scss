@@ -53,10 +53,12 @@ body .aux-nav-list-item a                  { color: #2ecc71; }
 // ── Section 8: Buttons ────────────────────────────────────────────────
 // Just the Docs compiles buttons as .btn.btn-primary (compound selector).
 // !important is required to override the theme's compiled SCSS specificity.
+// White text needs a darker green than the brand #27ae60 (2.87:1): #1e8449
+// gives 4.72:1 and #196f3d 6.2:1. The brand greens stay on the borders.
 .btn.btn-primary,
 a.btn.btn-primary {
-  background:       #27ae60 !important;
-  background-color: #27ae60 !important;
+  background:       #1e8449 !important;
+  background-color: #1e8449 !important;
   border-color:     #27ae60 !important;
   color:            #fff    !important;
   box-shadow:       none    !important;
@@ -66,8 +68,8 @@ a.btn.btn-primary {
 .btn.btn-primary:focus,
 a.btn.btn-primary:hover,
 a.btn.btn-primary:focus {
-  background:       #2ecc71 !important;
-  background-color: #2ecc71 !important;
+  background:       #196f3d !important;
+  background-color: #196f3d !important;
   border-color:     #2ecc71 !important;
   color:            #fff    !important;
   box-shadow:       none    !important;
@@ -85,10 +87,18 @@ a.btn.btn-outline {
 .btn.btn-outline:focus,
 a.btn.btn-outline:hover,
 a.btn.btn-outline:focus {
-  background:       #27ae60 !important;
-  background-color: #27ae60 !important;
+  background:       #1e8449 !important;
+  background-color: #1e8449 !important;
   border-color:     #27ae60 !important;
   color:            #fff    !important;
+}
+
+// The theme removes the outline and the rules above remove its focus shadow,
+// so keyboard focus gets its own ring.
+.btn:focus-visible,
+a.btn:focus-visible {
+  outline:        2px solid #7ee0a0 !important;
+  outline-offset: 2px;
 }
 
 // ── Section 9: Footer support callouts ────────────────────────────────
@@ -136,6 +146,59 @@ body .support-actions a.support-star:hover { border-color: #2ecc71; color: #e2e8
 // LinkedIn's own blue in both themes, lightening on hover.
 body .support-actions a.support-linkedin       { background: #0a66c2; border-color: #0a66c2; color: #ffffff; }
 body .support-actions a.support-linkedin:hover { background: #1275d1; border-color: #1275d1; color: #ffffff; }
+
+
+// ── Section 10: Accessibility ─────────────────────────────────────────
+// Text-only shades that keep WCAG AA contrast (4.5:1) on the dark theme.
+// Brand colours stay on borders, bars and fills that carry no text.
+
+// Links in running text: the theme's underline (#44434d) is barely visible
+// on the dark background, so it follows the link colour instead.
+body .main-content a:not([class]) { text-decoration-color: currentColor; }
+
+// Callout titles come from ::before. callouts_level: quiet gives them the
+// light-theme hue (Note #183385 at about 1.2:1), so each gets a light shade.
+body blockquote.note::before,      body p.note::before      { color: #8ab4f8; }
+body blockquote.warning::before,   body p.warning::before   { color: #f28b82; }
+body blockquote.tip::before,       body p.tip::before       { color: #7ee0a0; }
+body blockquote.important::before, body p.important::before { color: #c4a7ff; }
+body blockquote.highlight::before, body p.highlight::before { color: #f7d12e; }
+
+// Search results: the theme's blue (3.7:1) and the half-opacity path (1.9:1).
+body .search-result                         { color: #e6e1e8; }
+body .search-result-doc.search-result-doc-parent { opacity: 1; color: #a7a3ad; }
+body .search-result-highlight               { color: #2ecc71; }
+body .search-result-rel-url                 { color: #a7a3ad; }
+
+// Footer credit line (was #5c5962, 2.18:1) and the theme credit in the
+// sidebar, which sits on the page background on small screens.
+body .footer-credit                         { color: #a7a3ad; }
+body .side-bar .site-footer a               { color: #2ecc71; }
+
+// Mermaid's dark theme puts edge labels on #585858 (4.43:1 with #ccc).
+body code.language-mermaid .edgeLabel,
+body code.language-mermaid .edgeLabel p,
+body code.language-mermaid .labelBkg        { background-color: #474747 !important; }
+body code.language-mermaid .edgeLabel rect  { fill: #474747 !important; opacity: 1 !important; }
+
+// Visually hidden text that screen readers still read.
+.visually-hidden {
+  position:    absolute !important;
+  width:       1px;
+  height:      1px;
+  padding:     0;
+  margin:      -1px;
+  overflow:    hidden;
+  clip:        rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border:      0;
+}
+
+// Tables that scroll sideways take keyboard focus (see _includes/js/custom.js).
+body .table-wrapper[tabindex]:focus-visible {
+  outline:        2px solid #7ee0a0;
+  outline-offset: 2px;
+}
 
 
 // ══════════════════════════════════════════════════════════════════════

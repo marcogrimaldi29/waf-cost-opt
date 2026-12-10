@@ -46,6 +46,8 @@ Cost conversations happen at two levels: the **organisation** (budgets, policies
 ```mermaid
 %%{init: {"theme":"dark","themeVariables":{"primaryTextColor":"#ffffff","nodeBorder":"#27ae60","mainBkg":"#0d2136"}}}%%
 flowchart TD
+    accTitle: How CAF, WAF and FinOps fit together
+    accDescr: The organisation, run under CAF, oversees the platform landing zone and workload landing zones. The workload, where the WAF Cost Optimization pillar applies, gets guardrails and shared services from the platform landing zone. The FinOps practice sends accountability and cost data to the organisation and optimisation feedback to the workload.
     ORG["🏢 Organisation\n(CAF: Strategy, Planning,\nGovernance, Security, Management)"]
     ORG --> PLZ["🧱 Platform landing zone\n(shared services, central policy,\nbudgets & cost allocation)"]
     ORG --> WLZ["📦 Workload landing zones\n(subscriptions per workload\nand environment)"]
@@ -54,8 +56,8 @@ flowchart TD
     FO["📘 FinOps practice\n(Inform · Optimize · Operate)"]
     FO -.->|"accountability &\ncost data"| ORG
     FO -.->|"optimisation\nfeedback"| WL
-    style WL fill:#2ecc71,color:#fff,stroke:#27ae60
-    style ORG fill:#27ae60,color:#fff,stroke:#1e8449
+    style WL fill:#196f3d,color:#fff,stroke:#27ae60
+    style ORG fill:#1e8449,color:#fff,stroke:#27ae60
 ```
 
 ### Cost Touchpoints in CAF
@@ -94,13 +96,15 @@ The Cost Optimization pillar is built on five design principles. These guide arc
 ```mermaid
 %%{init: {"theme":"dark","themeVariables":{"primaryTextColor":"#ffffff","nodeBorder":"#27ae60","mainBkg":"#0d2136"}}}%%
 flowchart TD
+    accTitle: The five Cost Optimization design principles
+    accDescr: Develop cost-management discipline, design with a cost-efficiency mindset, design for usage optimization, design for rate optimization, and monitor and optimize over time.
     CO["💰 Cost Optimization\nDesign Principles"]
     CO --> P1["🏛️ Develop Cost-Management\nDiscipline"]
     CO --> P2["🎯 Design with a\nCost-Efficiency Mindset"]
     CO --> P3["📊 Design for\nUsage Optimization"]
     CO --> P4["💵 Design for\nRate Optimization"]
     CO --> P5["🔄 Monitor and\nOptimize Over Time"]
-    style CO fill:#2ecc71,color:#fff,stroke:#27ae60
+    style CO fill:#196f3d,color:#fff,stroke:#27ae60
 ```
 
 > **Official documentation:** [Cost Optimization design principles](https://learn.microsoft.com/en-us/azure/well-architected/cost-optimization/principles)
@@ -197,6 +201,8 @@ The checklist translates design principles into **actionable recommendations**. 
 ```mermaid
 %%{init: {"theme":"dark","themeVariables":{"primaryTextColor":"#ffffff","nodeBorder":"#27ae60","mainBkg":"#0d2136"}}}%%
 flowchart TD
+    accTitle: The Cost Optimization checklist grouped by area
+    accDescr: Set, measure and protect financial targets covers CO 01 to CO 04. Take cost optimization actions covers CO 05, CO 06, CO 07 and CO 14. Optimize covers CO 08 to CO 13.
     CL["📋 Cost Optimization\nChecklist"]
 
     subgraph FT["Set, Measure & Protect Financial Targets"]
@@ -226,7 +232,7 @@ flowchart TD
     CL --> AO
     CL --> OPT
 
-    style CL fill:#2ecc71,color:#fff,stroke:#27ae60
+    style CL fill:#196f3d,color:#fff,stroke:#27ae60
 ```
 
 ---
@@ -281,8 +287,10 @@ The Cost Optimization pillar includes a **five-level maturity model** that takes
 ```mermaid
 %%{init: {"theme":"dark","themeVariables":{"primaryTextColor":"#ffffff","nodeBorder":"#27ae60","mainBkg":"#0d2136"}}}%%
 flowchart LR
+    accTitle: The five levels of the Cost Optimization maturity model
+    accDescr: Level 1 cost ownership, level 2 spend visibility, level 3 signal integration, level 4 production insights and level 5 optimize at scale, in sequence.
     L1["1️⃣ Cost\nownership"] --> L2["2️⃣ Spend\nvisibility"] --> L3["3️⃣ Signal\nintegration"] --> L4["4️⃣ Production\ninsights"] --> L5["5️⃣ Optimize\nat scale"]
-    style L5 fill:#2ecc71,color:#fff,stroke:#27ae60
+    style L5 fill:#196f3d,color:#fff,stroke:#27ae60
 ```
 
 | Level | Goal | Key strategies (examples) |

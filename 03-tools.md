@@ -28,6 +28,8 @@ Azure provides a rich set of tools for **estimating, tracking, optimising, and g
 ```mermaid
 %%{init: {"theme":"dark","themeVariables":{"primaryTextColor":"#ffffff","nodeBorder":"#27ae60","mainBkg":"#0d2136"}}}%%
 flowchart LR
+    accTitle: The Azure cost tools across plan, track and optimise
+    accDescr: Plan with the Pricing Calculator and the Azure Catalyst business case, track and analyse with Cost Management, cost analysis and anomalies, and budgets and alerts, then optimise with Azure Advisor and reservation and savings plan recommendations, feeding back into planning.
     subgraph PLAN["📐 Plan"]
         PC["🧮 Pricing\nCalculator"]
         CAT["🚚 Azure Catalyst\nbusiness case"]
@@ -103,6 +105,8 @@ In November 2026, **Azure Migrate became Azure Catalyst**, extending migration i
 ```mermaid
 %%{init: {"theme":"dark"}}%%
 flowchart TD
+    accTitle: What the business case compares
+    accDescr: On-premises costs cover hardware, software, datacenter and operations. Azure costs cover compute, storage, networking and management services such as Backup, Monitor and Update Manager.
     ON["🏢 On-Premises\nCosts"]
     ON --> HW["🖥️ Hardware\n(servers, storage, network)"]
     ON --> SW["💿 Software\n(licences, OS, DB)"]
@@ -115,8 +119,8 @@ flowchart TD
     AZ --> NETA["🌐 Networking"]
     AZ --> MGMT["⚙️ Management\n(Backup, Monitor, Update Manager)"]
 
-    style ON fill:#e74c3c,color:#fff,stroke:#c0392b
-    style AZ fill:#2ecc71,color:#fff,stroke:#27ae60
+    style ON fill:#c0392b,color:#fff,stroke:#e74c3c
+    style AZ fill:#196f3d,color:#fff,stroke:#27ae60
 ```
 
 ### CSA Tips for Migration Business Cases
@@ -185,6 +189,8 @@ Budgets let you set **spending thresholds** and receive **alerts** when actual o
 ```mermaid
 %%{init: {"theme":"dark"}}%%
 flowchart LR
+    accTitle: Budget alert thresholds
+    accDescr: A budget of 10,000 dollars a month raises alerts at 50, 75, 90 and 100 percent, and the 100 percent alert triggers an action group for automation.
     B["🎯 Set Budget\n(e.g., $10,000/mo)"]
     B --> T1["⚠️ 50% Alert\n($5,000)"]
     B --> T2["🟠 75% Alert\n($7,500)"]

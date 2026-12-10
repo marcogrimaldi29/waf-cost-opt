@@ -34,6 +34,8 @@ Without governance:
 ```mermaid
 %%{init: {"theme":"dark","themeVariables":{"primaryTextColor":"#ffffff","nodeBorder":"#27ae60","mainBkg":"#0d2136"}}}%%
 flowchart TD
+    accTitle: The areas of cost governance
+    accDescr: Cost governance covers resource organisation, tagging strategy, budgets and alerts, Azure Policy, automation and access controls.
     GOV["🛡️ Cost Governance"]
     GOV --> ORG["📁 Resource\nOrganisation"]
     GOV --> TAG["🏷️ Tagging\nStrategy"]
@@ -41,7 +43,7 @@ flowchart TD
     GOV --> POL["📜 Azure\nPolicy"]
     GOV --> AUT["⚡ Automation"]
     GOV --> RBAC["🔒 Access\nControls"]
-    style GOV fill:#2ecc71,color:#fff,stroke:#27ae60
+    style GOV fill:#196f3d,color:#fff,stroke:#27ae60
 ```
 
 ---
@@ -53,6 +55,8 @@ CAF treats governance as a **continuous process**: build a cloud governance team
 ```mermaid
 %%{init: {"theme":"dark"}}%%
 flowchart LR
+    accTitle: The CAF governance cycle
+    accDescr: Build the governance team once, then assess cloud risks, document policies, enforce policies and monitor compliance, which leads back to assessing risks.
     T["👥 Build governance\nteam (once)"] --> R["⚠️ Assess\ncloud risks"]
     R --> D["📝 Document\npolicies"]
     D --> E["📜 Enforce\npolicies"]
@@ -81,6 +85,8 @@ A well-structured Azure hierarchy is the foundation of cost governance. The hier
 ```mermaid
 %%{init: {"theme":"dark","themeVariables":{"primaryTextColor":"#ffffff","nodeBorder":"#27ae60","mainBkg":"#0d2136"}}}%%
 flowchart TD
+    accTitle: A CAF management group hierarchy
+    accDescr: The tenant root group holds an intermediate root management group with Platform, Workload landing zones, Sandboxes and Decommissioned groups. Workload landing zones split into Corp and Online, and Corp holds separate dev, test and prod subscriptions for workload A.
     ROOT["🏢 Tenant Root\nGroup"]
     ROOT --> INT["📁 Intermediate root\nmanagement group"]
     INT --> PLAT["📁 Platform\n(Identity, Management,\nConnectivity, Security)"]
@@ -95,8 +101,8 @@ flowchart TD
     CORP --> SUBT["📂 Subscription\n(Workload A Test)"]
     CORP --> SUBP["📂 Subscription\n(Workload A Prod)"]
 
-    style INT fill:#27ae60,color:#fff,stroke:#1e8449
-    style WLZ fill:#2ecc71,color:#fff,stroke:#27ae60
+    style INT fill:#1e8449,color:#fff,stroke:#27ae60
+    style WLZ fill:#196f3d,color:#fff,stroke:#27ae60
 ```
 
 > **Official documentation:** [Management groups in Azure landing zones](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups) · [Manage application development environments](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/management-application-environments)
@@ -138,6 +144,8 @@ Tags are the primary mechanism for **cost attribution, reporting, and chargeback
 ```mermaid
 %%{init: {"theme":"dark"}}%%
 flowchart LR
+    accTitle: The tagging enforcement cycle
+    accDescr: Define the tag taxonomy, enforce it with Azure Policy, audit tag compliance, remediate non-compliant resources and report costs by tag.
     DEFINE["📋 Define\ntag taxonomy"] --> ENFORCE["📜 Enforce\nvia Azure Policy"]
     ENFORCE --> AUDIT["📊 Audit tag\ncompliance"]
     AUDIT --> REMEDIATE["🔧 Remediate\nnon-compliant resources"]
@@ -197,6 +205,8 @@ Azure Policy provides **declarative guardrails** that prevent cost-increasing ac
 ```mermaid
 %%{init: {"theme":"dark","themeVariables":{"primaryTextColor":"#ffffff","nodeBorder":"#27ae60","mainBkg":"#0d2136"}}}%%
 flowchart TD
+    accTitle: Where to assign cost policies in the management group hierarchy
+    accDescr: Baseline policies such as allowed regions and tags go on the intermediate root. The Platform group gets infrastructure policies, the workload landing zones group gets cost guardrails on SKUs and resource types, and Sandboxes get looser policies with tight budgets. Corp and Online apply the same policies to dev, test and prod.
     INT["🏢 Intermediate root MG\n(baseline policies:\nallowed regions, tags)"]
     INT --> PLAT["📁 Platform MG\n(infra-specific policies)"]
     INT --> WLZ["📁 Workload landing zones MG\n(cost guardrails: SKUs,\nresource types)"]
@@ -205,8 +215,8 @@ flowchart TD
     WLZ --> CORP["📁 Corp / Internal\n(same policies for\ndev, test, prod)"]
     WLZ --> ONL["📁 Online\n(same policies for\ndev, test, prod)"]
 
-    style INT fill:#27ae60,color:#fff,stroke:#1e8449
-    style WLZ fill:#2ecc71,color:#fff,stroke:#27ae60
+    style INT fill:#1e8449,color:#fff,stroke:#27ae60
+    style WLZ fill:#196f3d,color:#fff,stroke:#27ae60
 ```
 
 ---
