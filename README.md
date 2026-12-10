@@ -109,6 +109,6 @@ This site uses **[Umami](https://umami.is/)** for privacy-friendly, cookieless a
 
 The **[Just the Docs](https://github.com/just-the-docs/just-the-docs)** theme is used for the documentation layout. Licensed under [MIT](https://opensource.org/license/MIT).
 
-Created with the help of AI. Model used: **[Claude Opus 4.6](https://www.anthropic.com/news/claude-model-card)**. Content reviewed and edited by the author. Always verify against the latest [Microsoft documentation](https://learn.microsoft.com/en-us/).
+Created with the help of AI, using several versions of **[Claude Opus](https://www.anthropic.com/claude/opus)**. Content reviewed and edited by the author. Always verify against the latest [Microsoft documentation](https://learn.microsoft.com/en-us/).
 
 > *Not affiliated with or endorsed by Microsoft. Content for reference purposes only.*
