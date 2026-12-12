@@ -10,7 +10,7 @@ mermaid: true
 # 📘 05 — FinOps Appendix
 {: .no_toc }
 
-[🏠 Home](/waf-cost-opt/){: .btn .btn-outline .fs-3 }
+[← Back to Home](/waf-cost-opt/){: .back-to-home }
 
 <details open markdown="block">
   <summary>📑 Table of Contents</summary>
@@ -315,9 +315,3 @@ The FinOps Foundation uses a **Crawl → Walk → Run** maturity model. Maturity
 | WAF Cost Optimization Training | [Microsoft Learn module](https://learn.microsoft.com/en-us/training/modules/azure-well-architected-cost-optimization/) |
 | Cloud Adoption Framework | [CAF overview](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/overview) |
 | Azure Architecture Centre | [Browse architectures](https://learn.microsoft.com/en-us/azure/architecture/browse/) |
-
----
-
-[← Previous: Governance & Automation](/waf-cost-opt/04-governance-automation/){: .btn .btn-outline .fs-5 .mr-2 }
-
-[🏠 Home](/waf-cost-opt/){: .btn .btn-outline .fs-3 }

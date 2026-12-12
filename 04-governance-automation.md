@@ -10,7 +10,7 @@ mermaid: true
 # 🛡️ 04 — Governance & Automation
 {: .no_toc }
 
-[🏠 Home](/waf-cost-opt/){: .btn .btn-outline .fs-3 }
+[← Back to Home](/waf-cost-opt/){: .back-to-home }
 
 <details open markdown="block">
   <summary>📑 Table of Contents</summary>
@@ -364,10 +364,3 @@ A practical heuristic for assessing cost governance practices — **not an offic
 - **Separate environments by subscription early** — it unlocks Dev/Test pricing and per-environment budgets, without forking policies
 - **Automate what you can** — manual cost management doesn't scale
 - **Make cost visible** — teams that can see their spending make better decisions
-
----
-
-[← Previous: Tools & Calculators](/waf-cost-opt/03-tools/){: .btn .btn-outline .fs-5 .mr-2 }
-[Next → 05 — FinOps Appendix](/waf-cost-opt/05-appendix-finops/){: .btn .btn-primary .fs-5 }
-
-[🏠 Home](/waf-cost-opt/){: .btn .btn-outline .fs-3 }

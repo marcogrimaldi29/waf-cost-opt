@@ -10,7 +10,7 @@ mermaid: true
 # 🏗️ 00 — Azure Well-Architected Framework Overview
 {: .no_toc }
 
-[🏠 Home](/waf-cost-opt/){: .btn .btn-outline .fs-3 }
+[← Back to Home](/waf-cost-opt/){: .back-to-home }
 
 <details open markdown="block">
   <summary>📑 Table of Contents</summary>
@@ -219,9 +219,3 @@ This creates a natural entry point:
 When the conversation moves beyond a single workload — enterprise budgets, chargeback, cost policies across many subscriptions — bring in the Cloud Adoption Framework and FinOps. See [Where the pillar fits: CAF, WAF and FinOps](/waf-cost-opt/01-cost-optimization-deep-dive/#where-the-pillar-fits-caf-waf-and-finops).
 
 > The next section dives deep into the **Cost Optimization pillar** — its design principles, checklist, tradeoffs, and maturity model.
-
----
-
-[Next → 01 — Cost Optimization Deep Dive](/waf-cost-opt/01-cost-optimization-deep-dive/){: .btn .btn-primary .fs-5 }
-
-[🏠 Home](/waf-cost-opt/){: .btn .btn-outline .fs-3 }
