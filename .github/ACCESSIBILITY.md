@@ -9,7 +9,7 @@ I want every architect using these notes to be able to read them and get around 
 
 ## ✅ What's in Place
 
-- **Keyboard:** every link and control works from the keyboard and shows a visible focus outline. A **Skip to main content** link comes first on every page. On narrow screens, the menu button opens and closes the navigation and tells assistive technology whether it's open. Wide tables that scroll sideways can take keyboard focus, so you can scroll them with the arrow keys.
+- **Keyboard:** every link and control works from the keyboard and shows a visible focus outline. A **Skip to main content** link comes first on every page. **Previous** and **Next** buttons lead to the neighbouring pages, and a **Back to top** button comes near the end of every page. On narrow screens, the menu button opens and closes the navigation and tells assistive technology whether it's open. Wide tables that scroll sideways can take keyboard focus, so you can scroll them with the arrow keys.
 - **Search:** type in the search box, move through the results with the up and down arrow keys, press **Enter** to open one, and press **Esc** to clear the search. A screen reader announces the number of results and the result you've moved to.
 - **Screen readers:** each page declares its language and uses landmarks for the header, the main and secondary navigation, search, the main content and the footer. The sidebar marks the page you're on, the menu button has a text label, and headings follow in order without skipping levels.
 - **Diagrams:** every diagram has a name and a short description that a screen reader announces, and the text around it explains what it shows.

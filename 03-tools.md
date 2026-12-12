@@ -10,7 +10,7 @@ mermaid: true
 # 🔧 03 — Tools & Calculators
 {: .no_toc }
 
-[🏠 Home](/waf-cost-opt/){: .btn .btn-outline .fs-3 }
+[← Back to Home](/waf-cost-opt/){: .back-to-home }
 
 <details open markdown="block">
   <summary>📑 Table of Contents</summary>
@@ -337,10 +337,3 @@ Azure Monitor workbooks don't read Cost Management cost data natively. For opera
 > The older Consumption **Usage Details** API is in maintenance mode with deprecation planned — use Exports or the Cost Details API instead. See [Migrate from Consumption APIs](https://learn.microsoft.com/en-us/azure/cost-management-billing/automate/transition-consumption-apis-cost-management-apis).
 >
 > **Full API reference:** [Cost Management API documentation](https://learn.microsoft.com/en-us/rest/api/cost-management/)
-
----
-
-[← Previous: Savings Opportunities](/waf-cost-opt/02-savings-opportunities/){: .btn .btn-outline .fs-5 .mr-2 }
-[Next → 04 — Governance & Automation](/waf-cost-opt/04-governance-automation/){: .btn .btn-primary .fs-5 }
-
-[🏠 Home](/waf-cost-opt/){: .btn .btn-outline .fs-3 }

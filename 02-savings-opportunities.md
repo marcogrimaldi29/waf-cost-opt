@@ -10,7 +10,7 @@ mermaid: true
 # 💵 02 — Savings Opportunities
 {: .no_toc }
 
-[🏠 Home](/waf-cost-opt/){: .btn .btn-outline .fs-3 }
+[← Back to Home](/waf-cost-opt/){: .back-to-home }
 
 <details open markdown="block">
   <summary>📑 Table of Contents</summary>
@@ -353,10 +353,3 @@ Beyond individual savings mechanisms, Microsoft offers several **licensing and p
 | Non-production environment? | **Dev/Test pricing** |
 | No region constraints? | **Compare regional prices** |
 | High spend with EA/MCA/CSP? | **Negotiate commitments and volume discounts** |
-
----
-
-[← Previous: Cost Optimization Deep Dive](/waf-cost-opt/01-cost-optimization-deep-dive/){: .btn .btn-outline .fs-5 .mr-2 }
-[Next → 03 — Tools & Calculators](/waf-cost-opt/03-tools/){: .btn .btn-primary .fs-5 }
-
-[🏠 Home](/waf-cost-opt/){: .btn .btn-outline .fs-3 }

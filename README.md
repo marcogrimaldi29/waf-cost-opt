@@ -3,7 +3,7 @@
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-brightgreen?logo=github)](https://marcogrimaldi29.com/waf-cost-opt/)
 [![marcogrimaldi29.com](https://img.shields.io/badge/Blog-marcogrimaldi29.com-blue?logo=rss)](https://marcogrimaldi29.com)
 
-> - 🎯 **Goal:** Companion notes covering architectures' best practices and Cost Optimization strategies
+> - 🎯 **Goal:** Companion notes covering architecture best practices and Cost Optimization strategies
 > - 📅 **Notes Version:** 2026 (updated as the framework evolves) — content last aligned with Microsoft Learn in December 2026
 > - 🌐 **Published site:** [Azure Well-Architected Framework: Cost Optimization — Deep Dive](https://marcogrimaldi29.com/waf-cost-opt/)
 > - ✍️ **Author:** [Marco Grimaldi](https://www.linkedin.com/in/marco-grimaldi29/)
@@ -13,9 +13,9 @@
 
 ## 📌 What Is This?
 
-These notes are a **practical companion** to the official [Azure Well-Architected Framework — Cost Optimization pillar](https://learn.microsoft.com/en-us/azure/well-architected/cost-optimization/) documentation. They are designed for **Cloud Solution Architects** working with customers on WAF reviews, cost governance, and financial optimization on Azure.
+These notes are a **practical companion** to Microsoft's official [Cost Optimization pillar](https://learn.microsoft.com/en-us/azure/well-architected/cost-optimization/) documentation, part of the Azure Well-Architected Framework (WAF). They are written for **Cloud Solution Architects (CSAs)** working with customers on WAF reviews, cost governance, and financial optimisation on Azure.
 
-The content covers design principles, savings mechanisms, tools, governance practices, and FinOps terminology — everything a CSA needs for structured Cost Optimization conversations.
+They cover how the pillar fits with the Cloud Adoption Framework (CAF) and FinOps, the design principles and official checklist, the ways to save, and the tools and governance practices that keep costs under control.
 
 ---
 
@@ -24,27 +24,33 @@ The content covers design principles, savings mechanisms, tools, governance prac
 ```
 waf-cost-opt/
 ├── README.md                         ← 📍 You are here
-├── index.md                          ← Site home page (Just the Docs)
+├── index.md                          ← Site home page
 ├── 00-waf-overview.md                ← WAF overview, pillars, assessment
 ├── 01-cost-optimization-deep-dive.md ← CAF/WAF/FinOps fit, principles, checklist, tradeoffs, maturity
-├── 02-savings-opportunities.md       ← Reservations, Savings Plans, AHB, Spot
+├── 02-savings-opportunities.md       ← Reservations, Savings Plans, Azure Hybrid Benefit, Spot VMs
 ├── 03-tools.md                       ← Pricing Calculator, Cost Management, Advisor, FinOps toolkit
 ├── 04-governance-automation.md       ← CAF governance, budgets, tagging, policies, automation
-└── 05-appendix-finops.md             ← FinOps framework, glossary, acronyms
+├── 05-appendix-finops.md             ← FinOps framework, glossary, acronyms
+├── _config.yml                       ← Site settings (Jekyll, Just the Docs theme)
+├── Gemfile                           ← Ruby dependencies
+├── _includes/                        ← Footer, page navigation and head overrides
+├── _sass/                            ← Colour palette and custom styles
+├── assets/                           ← Images
+└── .github/                          ← Accessibility, contributing, security, and the deploy workflow
 ```
 
 ---
 
 ## 📋 Contents at a Glance
 
-| # | File | Topics |
-|---|------|--------|
-| 🏗️ | [00 — WAF Overview](./00-waf-overview.md) | Well-Architected Framework, five pillars, WAF reviews, assessment tool |
-| 📐 | [01 — Cost Optimization Deep Dive](./01-cost-optimization-deep-dive.md) | CAF/WAF/FinOps positioning, design principles, CO:01–CO:14 checklist, tradeoffs, maturity model, patterns |
-| 💵 | [02 — Savings Opportunities](./02-savings-opportunities.md) | Reservations, Savings Plans (compute and databases), Azure Hybrid Benefit, Spot VMs, Dev/Test |
-| 🔧 | [03 — Tools & Calculators](./03-tools.md) | Pricing Calculator, Azure Catalyst business case, Cost Management, Advisor, FinOps toolkit |
-| 🛡️ | [04 — Governance & Automation](./04-governance-automation.md) | CAF governance, landing zone organisation, budgets, tagging, Azure Policy, cost automation |
-| 📘 | [05 — FinOps Appendix](./05-appendix-finops.md) | FinOps principles, domains, capabilities, maturity, glossary, acronyms |
+| Page | Topics |
+|------|--------|
+| 🏗️ [00 — WAF Overview](./00-waf-overview.md) | Well-Architected Framework, five pillars, WAF reviews, assessment tool |
+| 📐 [01 — Cost Optimization Deep Dive](./01-cost-optimization-deep-dive.md) | CAF/WAF/FinOps positioning, design principles, CO:01–CO:14 checklist, tradeoffs, maturity model, patterns |
+| 💵 [02 — Savings Opportunities](./02-savings-opportunities.md) | Reservations, Savings Plans (compute and databases), Azure Hybrid Benefit, Spot VMs, Dev/Test |
+| 🔧 [03 — Tools & Calculators](./03-tools.md) | Pricing Calculator, Azure Catalyst (formerly Azure Migrate) business case, Cost Management, Advisor, FinOps toolkit |
+| 🛡️ [04 — Governance & Automation](./04-governance-automation.md) | CAF governance, landing zone organisation, budgets, tagging, Azure Policy, cost automation |
+| 📘 [05 — FinOps Appendix](./05-appendix-finops.md) | FinOps principles, domains, capabilities, maturity, glossary, acronyms |
 
 ---
 
@@ -54,8 +60,8 @@ waf-cost-opt/
 - **CAF, WAF and FinOps** — who owns cost at organisation level vs. workload level
 - **Cost Optimization design principles** — the five principles driving financial responsibility
 - **Official checklist (CO:01–CO:14)** — every recommendation with practical context
-- **Maturity model** — the five official levels, from cost ownership to optimize at scale
-- **Rate optimization** — Reservations, Savings Plans for compute and databases, Azure Hybrid Benefit, Spot VMs, Dev/Test pricing
+- **Maturity model** — the five official levels, from cost ownership to optimisation at scale
+- **Rate optimisation** — Reservations, Savings Plans for compute and databases, Azure Hybrid Benefit, Spot VMs, Dev/Test pricing
 - **Tools** — Azure Pricing Calculator, Azure Catalyst business case, Microsoft Cost Management, Azure Advisor, FinOps toolkit
 - **Governance** — CAF governance, landing zone organisation, budgets, tagging, Azure Policy, automation
 - **FinOps** — principles, domains and capabilities, per-capability maturity, glossary for CSA conversations
@@ -66,11 +72,12 @@ waf-cost-opt/
 
 | Resource | Link |
 |----------|------|
-| 🏗️ Azure Well-Architected Framework | [learn.microsoft.com/azure/well-architected](https://learn.microsoft.com/en-us/azure/well-architected/) |
-| 💰 Cost Optimization Pillar | [learn.microsoft.com/.../cost-optimization](https://learn.microsoft.com/en-us/azure/well-architected/cost-optimization/) |
-| 📋 WAF Assessment Tool | [Azure Well-Architected Review](https://learn.microsoft.com/en-us/assessments/azure-architecture-review/) |
-| 🔧 Microsoft Cost Management | [Cost Management docs](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/cost-mgt-best-practices) |
-| 🧮 Azure Pricing Calculator | [azure.microsoft.com/pricing/calculator](https://azure.microsoft.com/pricing/calculator) |
+| 🏗️ Azure Well-Architected Framework | [Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/) |
+| 💰 Cost Optimization Pillar | [Cost Optimization](https://learn.microsoft.com/en-us/azure/well-architected/cost-optimization/) |
+| 📋 WAF Assessment Tool | [Well-Architected Review](https://learn.microsoft.com/en-us/assessments/azure-architecture-review/) |
+| 🔧 Microsoft Cost Management | [Cost Management best practices](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/cost-mgt-best-practices) |
+| 🧮 Azure Pricing Calculator | [Azure Pricing Calculator](https://azure.microsoft.com/pricing/calculator) |
+| 🧭 Azure Advisor | [Azure Advisor](https://learn.microsoft.com/en-us/azure/advisor/advisor-overview) |
 
 ---
 

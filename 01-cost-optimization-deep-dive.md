@@ -10,7 +10,7 @@ mermaid: true
 # 📐 01 — Cost Optimization Deep Dive
 {: .no_toc }
 
-[🏠 Home](/waf-cost-opt/){: .btn .btn-outline .fs-3 }
+[← Back to Home](/waf-cost-opt/){: .back-to-home }
 
 <details open markdown="block">
   <summary>📑 Table of Contents</summary>
@@ -351,10 +351,3 @@ WAF's [sustainable workloads guidance](https://learn.microsoft.com/en-us/azure/w
 4. **The checklist (CO:01–CO:14) provides structure** — use it to guide systematic reviews
 5. **Maturity takes time** — move from cost ownership and spend visibility to production insights and optimisation at scale, one level at a time
 6. **Rate optimisation is often the quickest win** — Reservations, Savings Plans, and AHB can deliver savings without architectural changes, once usage has been right-sized
-
----
-
-[← Previous: WAF Overview](/waf-cost-opt/00-waf-overview/){: .btn .btn-outline .fs-5 .mr-2 }
-[Next → 02 — Savings Opportunities](/waf-cost-opt/02-savings-opportunities/){: .btn .btn-primary .fs-5 }
-
-[🏠 Home](/waf-cost-opt/){: .btn .btn-outline .fs-3 }
